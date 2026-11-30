@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Азбука: learn to read Russian</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Азбука">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0f16">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f16;--sf:#141a24;--ink:#e8eef7;--mute:#8a96ab;--line:#243042;--rule:#101722;--ac:#7ef2d0;--aci:#06201a;--red:#ff8a7a;--good:#4ade9a;--soft:#1b2433;
+--serif:'PT Serif',Georgia,'Times New Roman',serif;--sans:'PT Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.5 var(--sans);color:var(--ink);background:var(--bg) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100dvh}
+body::after{content:"";position:fixed;top:0;bottom:0;left:max(.6rem,calc(50% - 392px));width:2px;background:var(--red);opacity:.35;pointer-events:none}
+.app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:1.5rem 1.25rem 3rem 1.6rem}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.35;cursor:not-allowed}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.25rem}
+h1{font:700 2.4rem/1 var(--serif);letter-spacing:-.01em}
+header p{color:var(--mute);font-size:.95rem;margin-top:.4rem}
+.tools{display:flex;gap:.5rem}
+.tools button{width:46px;height:46px;border:1.5px solid var(--line);border-radius:50%;background:var(--sf);font:700 1rem var(--serif)}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:99px;width:max-content;margin-bottom:1.5rem}
+.tabs button{padding:.55rem 1.2rem;border-radius:99px;color:var(--mute);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(20,30,80,.18)}
+.card{background:var(--sf);border:1.5px solid var(--line);border-radius:14px;padding:1.5rem;text-align:center}
+.glyph{font:400 7rem/1.1 var(--serif);color:var(--ink);display:block;margin:0 auto}
+.meta,.hint{color:var(--mute);font-size:.9rem}
+.stats{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-bottom:.8rem}
+.stats b{display:block;font:700 1.9rem/1.1 var(--serif)}
+.stats small{font-size:1rem;color:var(--mute)}
+.stats div{color:var(--mute);font-size:.9rem}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:.4rem 0 1.2rem}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .4s}
+.peek{display:flex;align-items:center;gap:1.1rem;background:var(--sf);border:1.5px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.peek .big{font:400 3.6rem/1 var(--serif);min-width:4.2rem;text-align:center}
+.peek .pi{flex:1;min-width:11rem;font-size:.95rem}
+.peek .pi span{color:var(--mute)}
+.peek em{display:block;font-style:normal;color:var(--red);font-size:.88rem;margin-top:.2rem}
+.peek .pa{display:flex;gap:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.6rem}
+.lc{background:var(--sf);border:1.5px solid var(--line);border-radius:10px;padding:.6rem .2rem .55rem;display:flex;flex-direction:column;align-items:center}
+.op .lc{border-color:color-mix(in srgb,var(--ac) 50%,var(--line));background:color-mix(in srgb,var(--ac) 9%,var(--sf))}
+.lc .ch{font:400 2.3rem/1.15 var(--serif)}
+.lc .tr{font-size:.8rem;color:var(--mute)}
+.lc.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.pips{display:flex;gap:3px;margin-top:.3rem}
+.pips i{width:7px;height:7px;border-radius:50%;background:var(--soft);border:1px solid var(--line)}
+.m1 .pips i:nth-child(-n+1),.m2 .pips i:nth-child(-n+2),.m3 .pips i{background:var(--red);border-color:var(--red)}
+.m3 .ch{color:var(--ac)}
+.row{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.row button,.pa button,.chip{min-height:44px;padding:.5rem 1.2rem;border:1.5px solid var(--line);border-radius:99px;background:var(--sf);font-weight:700}
+.pri{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--aci)!important}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{min-height:40px;padding:.3rem 1rem;color:var(--mute);background:transparent}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sc .nm{font:700 1.5rem var(--serif);margin-top:.2rem}
+.sc .ex{margin-top:.9rem;display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.sc .ex button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line)}
+.sc .ex b{font:700 1.3rem var(--serif)}
+.sc em{display:block;color:var(--red);font-style:normal;font-size:.9rem;margin-top:.7rem}
+.qp{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem}
+
+.rw{font:400 4.5rem/1.2 var(--serif);display:block;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}
+.opt{min-height:56px;padding:.6rem;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);font-weight:700;font-size:1.05rem}
+
+.opt:not(:disabled):hover{border-color:var(--ac)}
+.opt.good{background:var(--good);border-color:var(--good);color:#fff;opacity:1}
+.opt.bad{border-color:var(--red);background:var(--sf);color:var(--red);opacity:1;text-decoration:line-through;animation:nope .3s}
+@keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{text-align:center;margin-top:1rem;min-height:5rem}
+.fb p{font-weight:700;margin-bottom:.7rem}
+.fb .g{color:var(--good)}.fb .b{color:var(--red)}
+.fb button{min-height:46px;padding:.5rem 2rem;border-radius:99px}
+.sum .big{font:700 5rem/1 var(--serif)}
+.sum .big small{font-size:2rem;color:var(--mute)}
+.rc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;width:100%;min-height:230px;cursor:pointer;color:var(--ink)}
+.rt{opacity:0;transform:translateY(4px);transition:.3s;font-size:1.1rem;color:var(--mute)}
+.rt.on{opacity:1;transform:none}
+.rt b{color:var(--ink);font-size:1.25rem}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:10px;max-width:90vw;font-size:.92rem;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.logo{display:flex;align-items:center;gap:.8rem}.logo svg{width:54px;height:54px;flex:none;border-radius:15px}
+.tools button.on{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.cur{font:400 2.4rem/1.2 'Marck Script',cursive;color:var(--ac)}
+.grp{margin:1.2rem 0 .5rem;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.grp b{font:700 1.15rem var(--serif)}.grp span{color:var(--mute);font-size:.88rem}
+.grp button{color:var(--ac);font-weight:700;text-decoration:underline;min-height:40px}
+.lock .grid{opacity:.4;pointer-events:none}
+.ti{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);font:700 1.25rem var(--sans);text-align:center;margin-top:1rem}
+.ti+.row{margin-bottom:.5rem}
+.miss{text-align:left;margin-top:1rem;font-size:.95rem}.miss li{margin-left:1.2rem}
+.hook{margin:.9rem auto 0;max-width:30rem;padding:.6rem .9rem;border-radius:10px;background:var(--soft);font-size:.95rem;text-align:left}
+.wel{text-align:left;margin-bottom:1rem}.wel p{margin:.5rem 0 0;color:var(--mute);font-size:.95rem}.wel .row{justify-content:flex-start}
+.kb{display:grid;gap:4px;margin-top:.8rem}.kr{display:flex;gap:3px}.kr button{flex:1;min-height:46px;border:1.5px solid var(--line);border-radius:8px;background:var(--sf);font:400 1.2rem var(--serif);padding:0}.kr .w{flex:4;font:700 .9rem var(--sans)}
+.ln{display:flex;gap:.8rem;align-items:flex-start;text-align:left;margin-top:.7rem;padding:1rem}.ln>div{flex:1}.ln>b{font:700 1.1rem var(--serif);color:var(--ac);width:1.2rem}.ln>button{width:40px;height:40px;border:1.5px solid var(--line);border-radius:50%;flex:none}
+.wd{font:400 1.5rem/1.3 var(--serif);border-bottom:2px dotted var(--ac);margin:0 .35rem .3rem 0;padding:.1rem .15rem}
+.gloss{min-height:3.2rem;padding:.7rem 1rem;border-radius:12px;background:var(--soft);margin-bottom:.4rem}
+.goal{display:flex;gap:1.2rem;align-items:center;background:var(--sf);border:1.5px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;margin-bottom:1rem}
+.ring{position:relative;width:88px;height:88px;flex:none;display:grid;place-items:center}.ring svg{position:absolute;inset:0;width:100%;height:100%}.ring b{font:700 1.5rem/1 var(--serif);grid-area:1/1;transform:translateY(-.4rem)}.ring small{grid-area:1/1;transform:translateY(1.05rem);color:var(--mute);font-size:.8rem}
+.cal{display:grid;grid-template-columns:repeat(7,16px);gap:4px;margin-top:.3rem}.cal i{width:16px;height:16px;border-radius:4px;background:var(--soft)}.cal .h1,.cal .h2,.cal .h3{background:var(--ac)}.cal .h1{opacity:.35}.cal .h2{opacity:.65}
+body{background:var(--bg) radial-gradient(900px 480px at 50% -140px,rgba(126,242,208,.12),transparent 70%) no-repeat fixed}
+body::after{display:none}
+.card,.peek,.goal{background:linear-gradient(180deg,var(--sf),#10161f);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.glyph{text-shadow:0 0 32px rgba(126,242,208,.3)}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--aci)}
+.tabs button[aria-selected=true]{background:var(--sf);color:var(--ac);box-shadow:none}
+.opt.good{color:#04210f}
+.lc:hover{border-color:var(--ac)}
+@media(max-width:720px){
+.tabs{position:fixed;left:0;right:0;bottom:0;width:auto;margin:0;border-radius:0;background:var(--sf);border-top:1.5px solid var(--line);padding:.4rem .5rem calc(.4rem + env(safe-area-inset-bottom,0px));z-index:10}
+.tabs button{flex:1;padding:.6rem 0;border-radius:12px}
+.tabs button[aria-selected=true]{background:var(--soft);box-shadow:none;color:var(--ac)}
+.app{padding-bottom:6rem}
+#toast{bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+.glyph{font-size:5.5rem}.rw{font-size:3.5rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><radialGradient id="lb" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#17222f"/><stop offset="1" stop-color="#070a0f"/></radialGradient><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#7ef2d0"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#lb)"/><rect x="4" y="4" width="120" height="120" rx="24" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/><path d="M50 22H78M50 22L38 82M78 22L90 82M26 82H102M26 82V98M102 82V98" fill="none" stroke="url(#lg)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="113" r="3.6" fill="#7ef2d0"/><circle cx="64" cy="113" r="3.6" fill="#7ef2d0"/><circle cx="78" cy="113" r="3.6" fill="#3b4d63"/></svg><div><h1>Азбука</h1><p>Learn to read Russian, one letter at a time.</p></div></div>
+  <div class="tools"><button data-a="snd" id="snd" aria-label="Sound on or off" aria-pressed="false">🔇</button><button data-a="case" id="case" aria-label="Switch capital or small letters">Аа</button></div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-a="tab" data-v="alphabet">Alphabet</button>
+  <button role="tab" data-a="tab" data-v="study">Study</button>
+  <button role="tab" data-a="tab" data-v="quiz">Quiz</button>
+</nav>
+<main>
+  <section id="alphabet"></section>
+  <section id="study" hidden></section>
+  <section id="quiz" hidden></section>
+</main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const ABC='абвгдеёжзийклмнопрстуфхцчшщъыьэюя';
+const LD=`а|a|ah|арбуз|watermelon
+бэ|b|beh|банан|banana
+вэ|v|veh|вода|water
+гэ|g|geh|гора|mountain
+дэ|d|deh|дом|house
+е|ye|yeh|ель|fir tree
+ё|yo|yo|ёж|hedgehog
+жэ|zh|zheh|жук|beetle
+зэ|z|zeh|зебра|zebra
+и|i|ee|игра|game
+и краткое|y|ee kratkoye|йогурт|yogurt
+ка|k|kah|кот|cat
+эль|l|el|лес|forest
+эм|m|em|мама|mom
+эн|n|en|нос|nose
+о|o|oh|окно|window
+пэ|p|peh|папа|dad
+эр|r|er|рыба|fish
+эс|s|es|сыр|cheese
+тэ|t|teh|такси|taxi
+у|u|oo|утка|duck
+эф|f|ef|фрукт|fruit
+ха|kh|khah|хлеб|bread
+цэ|ts|tseh|цветок|flower
+че|ch|cheh|чай|tea
+ша|sh|shah|шапка|hat
+ща|shch|shchah|щека|cheek
+твёрдый знак|ʺ|hard sign|объект|object
+ы|y|ih|мышь|mouse
+мягкий знак|ʹ|soft sign|день|day
+э|e|eh|этаж|floor
+ю|yu|yoo|юбка|skirt
+я|ya|yah|яблоко|apple`.split('\n').map((r,i)=>{const[name,tr,snd,ex,en]=r.split('|');return{lo:ABC[i],up:ABC[i].toUpperCase(),name,tr,snd,ex,en}});
+const LAT={в:'B',н:'H',р:'P',с:'C',у:'Y',х:'X'};
+const SIGN=[27,29];
+const GR=[['Looks and sounds familiar',[0,11,13,15,19]],['False friends: Latin look, new sound',[5,2,14,17,18,20,22]],['New shapes, easy sounds',[1,3,4,8,9,12,16,21,30,6,31,32]],['Tricky sounds and signs',[7,10,23,24,25,26,27,28,29]]];
+const ORD=GR.flatMap(x=>x[1]);
+const HK=['Same as Latin A. Say “ah”.','A flag on a pole: Б for Banner, “b”.','Looks like B but says “v”. Think Victory.','Like a walking cane: Г for Go, “g”.','A little house on stilts: Д for Дом (home), “d”.','Looks like E but says “ye”. Think Yes.','Е with two eyes: “yo” like yo-yo.','A beetle seen from above: Ж, “zh” as in vision.','Looks like a 3. Z is a 3 tipped over: “z”.','A backwards N: И, “ee” as in ski.','И wearing a little hat: short “y” as in boy.','Same as Latin K: “k”.','A roof or a tent: Л for Lodge, “l”.','Same as Latin M: “m” like mama.','Looks like H but says “n”. The bar is a Net.','Same as Latin O: round like an open mouth.','A doorway or Portal: П, “p”.','Looks like P but says “r”. Think Rocket.','Looks like C but says “s”. A C that hisses.','Same as Latin T: a Table, “t”.','Looks like Y but says “oo”. Y is You: oo.','A face with a nose: Ф for Face, “f”.','Looks like X but is a breathy “kh”, like a laugh: ha!','A comb with a little tail: “ts” as in cats.','A cup or a chair: Ч, “ch” as in cheese.','Three fingers over your lips: shh! “sh”.','Ш with a tail: a long “shch”, as in fresh cheese.','The hard sign is silent: a wall that keeps the sound hard.','A Ь glued to an I: “ih”, with the tongue pulled back.','The soft sign is silent: it softens the letter before it.','A backwards E: “eh” as in egg.','A key with a round lock: “yu” as in you.','A backwards R: “ya” as in yard.'];
+const SP={мама:1,папа:1,вода:3,рука:3,нога:3,голова:5,собака:3,кошка:1,молоко:5,рыба:1,птица:2,цветок:4,привет:4,спасибо:4,пожалуйста:3,здравствуйте:3,'до свидания':7,извините:5,университет:9,библиотека:7,завтрак:1,погода:3,путешествие:5,ресторан:6,атом:0,'как дела':7,'меня зовут':[3,8],'я не понимаю':10,'где туалет':8};
+const pw=s=>s.split('\n').map(r=>{const[raw,tr,en]=r.split('|'),pl=raw.replace(/'/g,'');return{pl,ru:raw!==pl?raw.replace(/'/g,'\u0301'):[].concat(SP[pl]??[]).sort((a,b)=>b-a).reduce((s,i)=>s.slice(0,i+1)+'\u0301'+s.slice(i+1),pl),tr,en}});
+const W={
+easy:pw(`кот|kot|cat
+мама|mama|mom
+там|tam|there
+так|tak|so; like this
+кто|kto|who
+тот|tot|that one
+атом|atom|atom
+том|tom|volume (of a book)
+ток|tok|electric current
+акт|akt|act
+как|kak|how
+кома|koma|coma
+такт|takt|beat
+сок|sok|juice
+мост|most|bridge
+стол|stol|table
+лук|luk|onion
+кит|kit|whale
+шар|shar|balloon
+зуб|zub|tooth
+мяч|myach|ball
+нож|nozh|knife
+чай|chay|tea
+суп|sup|soup
+бар|bar|bar
+банк|bank|bank
+парк|park|park
+дом|dom|house
+нос|nos|nose
+рот|rot|mouth
+сон|son|sleep
+рис|ris|rice
+мак|mak|poppy
+лес|les|forest
+год|god|year
+бык|byk|bull
+сад|sad|garden
+мир|mir|world; peace
+овца'|ovtsa|sheep
+коза'|koza|goat
+у'тка|utka|duck
+гусь|gus|goose
+мышь|mysh|mouse
+волк|volk|wolf
+лиса'|lisa|fox
+за'яц|zayats|hare
+тигр|tigr|tiger
+лев|lev|lion
+слон|slon|elephant
+змея'|zmeya|snake
+паук'|pauk|spider
+му'ха|mukha|fly
+жук|zhuk|beetle
+ёж|yozh|hedgehog
+орёл|oryol|eagle
+сова'|sova|owl
+краб|krab|crab
+осёл|osyol|donkey
+сыр|syr|cheese
+яйцо'|yaytso|egg
+мя'со|myaso|meat
+борщ|borshch|borscht
+ка'ша|kasha|porridge
+гриб|grib|mushroom
+о'вощ|ovoshch|vegetable
+ды'ня|dynya|melon
+оре'х|orekh|nut
+мёд|myod|honey
+соль|sol|salt
+торт|tort|cake
+блин|blin|pancake
+пи'во|pivo|beer
+вино'|vino|wine
+обе'д|obed|lunch
+у'жин|uzhin|dinner
+меню'|menyu|menu
+счёт|schyot|bill
+глаз|glaz|eye
+у'хо|ukho|ear
+у'ши|ushi|ears
+язы'к|yazyk|tongue
+губа'|guba|lip
+ше'я|sheya|neck
+лицо'|litso|face
+щека'|shcheka|cheek
+лоб|lob|forehead
+усы'|usy|moustache
+ко'жа|kozha|skin
+мозг|mozg|brain
+мать|mat|mother
+оте'ц|otets|father
+брат|brat|brother
+сын|syn|son
+дочь|doch|daughter
+дя'дя|dyadya|uncle
+тётя|tyotya|aunt
+муж|muzh|husband
+жена'|zhena|wife
+де'ти|deti|children
+друг|drug|friend
+лю'ди|lyudi|people
+пол|pol|floor
+стул|stul|chair
+шкаф|shkaf|wardrobe
+свет|svet|light
+часы'|chasy|clock
+ключ|klyuch|key
+душ|dush|shower
+мы'ло|mylo|soap
+двор|dvor|yard
+эта'ж|etazh|floor
+лифт|lift|elevator
+да'ча|dacha|country house
+кино'|kino|cinema
+цирк|tsirk|circus
+о'фис|ofis|office
+кафе'|kafe|cafe
+пляж|plyazh|beach
+мо'ре|more|sea
+река'|reka|river
+гора'|gora|mountain
+по'ле|pole|field
+лёд|lyod|ice
+снег|sneg|snow
+луна'|luna|moon
+не'бо|nebo|sky
+жара'|zhara|heat
+ро'за|roza|rose
+лист|list|leaf
+ле'то|leto|summer
+зима'|zima|winter
+ви'за|viza|visa
+путь|put|path
+ю'бка|yubka|skirt
+шарф|sharf|scarf
+очки'|ochki|glasses
+сайт|sayt|website
+игра'|igra|game
+фо'то|foto|photo
+цена'|tsena|price
+вещь|veshch|thing
+уро'к|urok|lesson
+врач|vrach|doctor
+боль|bol|pain
+цвет|tsvet|color
+цель|tsel|goal
+план|plan|plan
+звук|zvuk|sound
+вкус|vkus|taste
+си'ла|sila|strength
+чу'до|chudo|miracle
+иде'я|ideya|idea
+злой|zloy|evil
+оди'н|odin|one
+два|dva|two
+три|tri|three
+пять|pyat|five
+семь|sem|seven
+сто|sto|hundred
+ноль|nol|zero
+день|den|day
+ночь|noch|night
+у'тро|utro|morning
+час|chas|hour
+век|vek|century
+март|mart|March
+май|may|May
+ию'нь|iyun|June
+ию'ль|iyul|July
+он|on|he
+она'|ona|she
+оно'|ono|it
+мы|my|we
+вы|vy|you
+они'|oni|they
+мой|moy|my
+твой|tvoy|your
+наш|nash|our
+ваш|vash|your formal
+его'|yego|his
+её|yeyo|her
+их|ikh|their
+э'то|eto|this
+э'тот|etot|this one
+тут|tut|here
+где|gde|where
+куда'|kuda|where to
+что|chto|what
+да|da|yes
+нет|net|no
+не|ne|not
+ма'ло|malo|few
+всё|vsyo|everything
+все|vse|everyone
+вот|vot|here is
+и'ли|ili|or
+но|no|but
+е'сли|yesli|if
+то'же|tozhe|also
+ещё|yeshchyo|still
+уже'|uzhe|already
+вниз|vniz|down
+для|dlya|for
+без|bez|without
+под|pod|under
+над|nad|above
+на'до|nado|must
+пока'|poka|bye
+быть|byt|to be
+идти'|idti|to go on foot
+жить|zhit|to live
+мочь|moch|to be able
+есть|yest|to eat
+пить|pit|to drink
+мыть|myt|to wash
+петь|pet|to sing
+ки'ев|kiyev|Kyiv
+рим|rim|Rome
+ве'на|vena|Vienna
+я'щик|yashchik|drawer
+утю'г|utyug|iron
+чек|chek|receipt
+руль|rul|steering wheel
+холм|kholm|hill
+гром|grom|thunder
+лу'жа|luzha|puddle
+куст|kust|bush
+се'мя|semya|seed
+дуб|dub|oak
+ель|yel|fir
+ра'на|rana|wound
+рост|rost|height
+вес|ves|weight
+и'мя|imya|name
+гнев|gnev|anger
+ве'ра|vera|faith
+риск|risk|risk
+о'пыт|opyt|experience
+мука'|muka|flour
+изю'м|izyum|raisins
+плов|plov|pilaf
+уха'|ukha|fish soup
+печь|pech|to bake
+шить|shit|to sew
+дуть|dut|to blow
+течь|tech|to flow
+ти'хо|tikho|quietly`),
+medium:pw(`папа|papa|dad
+такси'|taksi|taxi
+метро'|metro|metro
+ко'фе|kofe|coffee
+бана'н|banan|banana
+футбо'л|futbol|football
+теа'тр|teatr|theatre
+музе'й|muzey|museum
+шко'ла|shkola|school
+кни'га|kniga|book
+окно'|okno|window
+го'род|gorod|city
+у'лица|ulitsa|street
+маши'на|mashina|car
+я'блоко|yabloko|apple
+апельси'н|apelsin|orange
+шокола'д|shokolad|chocolate
+компью'тер|kompyuter|computer
+телефо'н|telefon|phone
+па'спорт|pasport|passport
+су'мка|sumka|bag
+вода|voda|water
+рука|ruka|hand
+нога|noga|leg
+голова|golova|head
+собака|sobaka|dog
+кошка|koshka|female cat
+молоко|moloko|milk
+хлеб|khleb|bread
+рыба|ryba|fish
+птица|ptitsa|bird
+цветок|tsvetok|flower
+ло'шадь|loshad|horse
+коро'ва|korova|cow
+свинья'|svinya|pig
+ку'рица|kuritsa|chicken
+петух'|petukh|rooster
+кро'лик|krolik|rabbit
+кры'са|krysa|rat
+медве'дь|medved|bear
+оле'нь|olen|deer
+жира'ф|zhiraf|giraffe
+зе'бра|zebra|zebra
+лягу'шка|lyagushka|frog
+комар'|komar|mosquito
+пчела'|pchela|bee
+ба'бочка|babochka|butterfly
+муравей'|muravey|ant
+бе'лка|belka|squirrel
+воробе'й|vorobey|sparrow
+го'лубь|golub|pigeon
+воро'на|vorona|crow
+попуга'й|popugay|parrot
+аку'ла|akula|shark
+дельфи'н|delfin|dolphin
+верблю'д|verblyud|camel
+пингви'н|pingvin|penguin
+меду'за|meduza|jellyfish
+котёнок|kotyonok|kitten
+щено'к|shchenok|puppy
+ули'тка|ulitka|snail
+червя'к|chervyak|worm
+тюле'нь|tyulen|seal
+ле'бедь|lebed|swan
+ма'сло|maslo|butter
+колбаса'|kolbasa|sausage
+соси'ска|sosiska|hot dog
+помидо'р|pomidor|tomato
+огуре'ц|ogurets|cucumber
+морко'вь|morkov|carrot
+капу'ста|kapusta|cabbage
+чеснок'|chesnok|garlic
+пе'рец|perets|pepper
+грибы'|griby|mushrooms
+сала'т|salat|salad
+фрукт|frukt|fruit
+гру'ша|grusha|pear
+лимо'н|limon|lemon
+ви'шня|vishnya|cherry
+арбу'з|arbuz|watermelon
+пе'рсик|persik|peach
+сли'ва|sliva|plum
+мали'на|malina|raspberry
+анана'с|ananas|pineapple
+са'хар|sakhar|sugar
+конфе'та|konfeta|candy
+пече'нье|pechenye|cookie
+пиро'г|pirog|pie
+пи'цца|pitstsa|pizza
+во'дка|vodka|vodka
+лимона'д|limonad|lemonade
+компо'т|kompot|fruit compote
+ло'жка|lozhka|spoon
+ви'лка|vilka|fork
+таре'лка|tarelka|plate
+ча'шка|chashka|cup
+стака'н|stakan|glass
+буты'лка|butylka|bottle
+глаза'|glaza|eyes
+плечо'|plecho|shoulder
+спина'|spina|back
+грудь|grud|chest
+живо'т|zhivot|belly
+па'лец|palets|finger
+коле'но|koleno|knee
+се'рдце|serdtse|heart
+во'лосы|volosy|hair
+бро'ви|brovi|eyebrows
+борода'|boroda|beard
+кровь|krov|blood
+кость|kost|bone
+ладо'нь|ladon|palm
+ло'коть|lokot|elbow
+пя'тка|pyatka|heel
+сестра'|sestra|sister
+ба'бушка|babushka|grandmother
+де'душка|dedushka|grandfather
+семья'|semya|family
+ребёнок|rebyonok|child
+подру'га|podruga|girlfriend
+ма'льчик|malchik|boy
+де'вочка|devochka|girl
+мужчи'на|muzhchina|man
+же'нщина|zhenshchina|woman
+челове'к|chelovek|person
+па'рень|paren|guy
+де'вушка|devushka|young woman
+сосе'д|sosed|neighbor
+гость|gost|guest
+ко'мната|komnata|room
+ку'хня|kukhnya|kitchen
+ва'нная|vannaya|bathroom
+спа'льня|spalnya|bedroom
+дверь|dver|door
+стена'|stena|wall
+потоло'к|potolok|ceiling
+кры'ша|krysha|roof
+балко'н|balkon|balcony
+крова'ть|krovat|bed
+дива'н|divan|sofa
+по'лка|polka|shelf
+ла'мпа|lampa|lamp
+ковёр|kovyor|carpet
+зе'ркало|zerkalo|mirror
+плита'|plita|stove
+поду'шка|podushka|pillow
+одея'ло|odeyalo|blanket
+ва'нна|vanna|bathtub
+туале'т|tualet|toilet
+щётка|shchyotka|brush
+ведро'|vedro|bucket
+му'сор|musor|trash
+забо'р|zabor|fence
+гара'ж|garazh|garage
+подва'л|podval|basement
+а'дрес|adres|address
+дере'вня|derevnya|village
+страна'|strana|country
+пло'щадь|ploshchad|square
+доро'га|doroga|road
+це'нтр|tsentr|center
+райо'н|rayon|district
+ры'нок|rynok|market
+зоопа'рк|zoopark|zoo
+стадио'н|stadion|stadium
+по'чта|pochta|post office
+це'рковь|tserkov|church
+мече'ть|mechet|mosque
+заво'д|zavod|factory
+ста'нция|stantsiya|station
+оте'ль|otel|hotel
+океа'н|okean|ocean
+о'зеро|ozero|lake
+о'стров|ostrov|island
+бе'рег|bereg|shore
+дождь|dozhd|rain
+ве'тер|veter|wind
+со'лнце|solntse|sun
+звезда'|zvezda|star
+о'блако|oblako|cloud
+гроза'|groza|thunderstorm
+тума'н|tuman|fog
+хо'лод|kholod|cold
+земля'|zemlya|earth
+огонь|ogon|fire
+во'здух|vozdukh|air
+ка'мень|kamen|stone
+песо'к|pesok|sand
+трава'|trava|grass
+цветы'|tsvety|flowers
+де'рево|derevo|tree
+ве'тка|vetka|branch
+вре'мя|vremya|time
+весна'|vesna|spring
+о'сень|osen|autumn
+авто'бус|avtobus|bus
+трамва'й|tramvay|tram
+по'езд|poyezd|train
+самолёт|samolyot|airplane
+кора'бль|korabl|ship
+ло'дка|lodka|boat
+биле'т|bilet|ticket
+бага'ж|bagazh|luggage
+чемода'н|chemodan|suitcase
+ка'рта|karta|map
+рюкза'к|ryukzak|backpack
+пое'здка|poyezdka|trip
+оде'жда|odezhda|clothes
+руба'шка|rubashka|shirt
+брю'ки|bryuki|trousers
+джи'нсы|dzhinsy|jeans
+пла'тье|platye|dress
+ку'ртка|kurtka|jacket
+пальто'|palto|coat
+ша'пка|shapka|hat
+носки'|noski|socks
+боти'нки|botinki|boots
+ту'фли|tufli|shoes
+сапоги'|sapogi|high boots
+кольцо'|koltso|ring
+га'лстук|galstuk|tie
+костю'м|kostyum|suit
+пижа'ма|pizhama|pajamas
+карма'н|karman|pocket
+ноутбу'к|noutbuk|laptop
+планше'т|planshet|tablet
+экра'н|ekran|screen
+письмо'|pismo|letter
+ка'мера|kamera|camera
+ра'дио|radio|radio
+му'зыка|muzyka|music
+пе'сня|pesnya|song
+фильм|film|film
+газе'та|gazeta|newspaper
+журна'л|zhurnal|magazine
+ру'чка|ruchka|pen
+тетра'дь|tetrad|notebook
+бума'га|bumaga|paper
+де'ньги|dengi|money
+рубль|rubl|ruble
+пода'рок|podarok|gift
+коро'бка|korobka|box
+паке'т|paket|bag
+класс|klass|class
+учи'тель|uchitel|teacher
+ученик'|uchenik|pupil
+студе'нт|student|student
+доска'|doska|board
+экза'мен|ekzamen|exam
+вопро'с|vopros|question
+отве'т|otvet|answer
+сло'во|slovo|word
+бу'ква|bukva|letter
+текст|tekst|text
+рабо'та|rabota|work
+до'ктор|doktor|doctor
+по'вар|povar|cook
+инжене'р|inzhener|engineer
+юри'ст|yurist|lawyer
+певе'ц|pevets|singer
+актёр|aktyor|actor
+боле'знь|bolezn|illness
+кра'сный|krasnyy|red
+си'ний|siniy|blue
+голубо'й|goluboy|light blue
+зелёный|zelyonyy|green
+жёлтый|zhyoltyy|yellow
+ро'зовый|rozovyy|pink
+чёрный|chyornyy|black
+бе'лый|belyy|white
+се'рый|seryy|grey
+приме'р|primer|example
+причи'на|prichina|reason
+нача'ло|nachalo|beginning
+коне'ц|konets|end
+сторона'|storona|side
+ме'сто|mesto|place
+слу'чай|sluchay|case
+часть|chast|part
+но'мер|nomer|number
+ци'фра|tsifra|digit
+разме'р|razmer|size
+фо'рма|forma|shape
+встре'ча|vstrecha|meeting
+го'лос|golos|voice
+за'пах|zapakh|smell
+па'мять|pamyat|memory
+власть|vlast|power
+зако'н|zakon|law
+пра'во|pravo|right
+по'мощь|pomoshch|help
+оши'бка|oshibka|mistake
+та'йна|tayna|secret
+ска'зка|skazka|fairy tale
+жизнь|zhizn|life
+смерть|smert|death
+любо'вь|lyubov|love
+сча'стье|schastye|happiness
+пра'вда|pravda|truth
+война'|voyna|war
+дру'жба|druzhba|friendship
+ра'дость|radost|joy
+мечта'|mechta|dream
+исто'рия|istoriya|history
+нау'ка|nauka|science
+спорт|sport|sport
+хокке'й|khokkey|hockey
+те'ннис|tennis|tennis
+ша'хматы|shakhmaty|chess
+кома'нда|komanda|team
+побе'да|pobeda|victory
+большо'й|bolshoy|big
+но'вый|novyy|new
+ста'рый|staryy|old
+хоро'ший|khoroshiy|good
+плохо'й|plokhoy|bad
+высо'кий|vysokiy|tall
+ни'зкий|nizkiy|low
+дли'нный|dlinnyy|long
+широ'кий|shirokiy|wide
+у'зкий|uzkiy|narrow
+тяжёлый|tyazhyolyy|heavy
+лёгкий|lyogkiy|light
+бы'стрый|bystryy|fast
+горя'чий|goryachiy|hot
+тёплый|tyoplyy|warm
+сла'дкий|sladkiy|sweet
+го'рький|gorkiy|bitter
+ки'слый|kislyy|sour
+солёный|solyonyy|salty
+вку'сный|vkusnyy|tasty
+све'жий|svezhiy|fresh
+чи'стый|chistyy|clean
+гря'зный|gryaznyy|dirty
+ти'хий|tikhiy|quiet
+гро'мкий|gromkiy|loud
+све'тлый|svetlyy|bright
+тёмный|tyomnyy|dark
+дорого'й|dorogoy|expensive
+дешёвый|deshyovyy|cheap
+бога'тый|bogatyy|rich
+бе'дный|bednyy|poor
+си'льный|silnyy|strong
+сла'бый|slabyy|weak
+у'мный|umnyy|smart
+глу'пый|glupyy|stupid
+до'брый|dobryy|kind
+весёлый|vesyolyy|cheerful
+уста'лый|ustalyy|tired
+больно'й|bolnoy|sick
+молодо'й|molodoy|young
+пожило'й|pozhiloy|elderly
+пе'рвый|pervyy|first
+второ'й|vtoroy|second
+тре'тий|tretiy|third
+гла'вный|glavnyy|main
+ва'жный|vazhnyy|important
+просто'й|prostoy|simple
+сло'жный|slozhnyy|complicated
+тру'дный|trudnyy|difficult
+ску'чный|skuchnyy|boring
+за'нятый|zanyatyy|busy
+пусто'й|pustoy|empty
+по'лный|polnyy|full
+гото'вый|gotovyy|ready
+це'лый|tselyy|whole
+ра'зный|raznyy|different
+ру'сский|russkiy|Russian
+четы'ре|chetyre|four
+шесть|shest|six
+во'семь|vosem|eight
+де'вять|devyat|nine
+де'сять|desyat|ten
+со'рок|sorok|forty
+две'сти|dvesti|two hundred
+ты'сяча|tysyacha|thousand
+миллио'н|million|million
+ве'чер|vecher|evening
+сего'дня|segodnya|today
+вчера'|vchera|yesterday
+за'втра|zavtra|tomorrow
+сейча'с|seychas|now
+мину'та|minuta|minute
+секу'нда|sekunda|second
+неде'ля|nedelya|week
+ме'сяц|mesyats|month
+вто'рник|vtornik|Tuesday
+среда'|sreda|Wednesday
+четве'рг|chetverg|Thursday
+пя'тница|pyatnitsa|Friday
+суббо'та|subbota|Saturday
+янва'рь|yanvar|January
+февра'ль|fevral|February
+апре'ль|aprel|April
+а'вгуст|avgust|August
+октя'брь|oktyabr|October
+ноя'брь|noyabr|November
+дека'брь|dekabr|December
+о'тпуск|otpusk|vacation
+здесь|zdes|here
+когда'|kogda|when
+почему'|pochemu|why
+ско'лько|skolko|how much
+како'й|kakoy|which
+кото'рый|kotoryy|which one
+о'чень|ochen|very
+мно'го|mnogo|a lot
+бо'льше|bolshe|more
+ме'ньше|menshe|less
+то'лько|tolko|only
+почти'|pochti|almost
+всегда'|vsegda|always
+никогда'|nikogda|never
+иногда'|inogda|sometimes
+ча'сто|chasto|often
+ре'дко|redko|rarely
+бы'стро|bystro|quickly
+хорошо'|khorosho|well
+пло'хо|plokho|badly
+вме'сте|vmeste|together
+ря'дом|ryadom|nearby
+далеко'|daleko|far
+бли'зко|blizko|close
+нале'во|nalevo|to the left
+пря'мо|pryamo|straight
+вверх|vverkh|up
+внутри'|vnutri|inside
+сна'ружи|snaruzhi|outside
+пе'ред|pered|in front of
+по'сле|posle|after
+ме'жду|mezhdu|between
+коне'чно|konechno|of course
+мо'жно|mozhno|may
+ну'жно|nuzhno|need to
+нельзя'|nelzya|not allowed
+ла'дно|ladno|okay
+отли'чно|otlichno|excellent
+про'сто|prosto|simply
+совсе'м|sovsem|completely
+име'ть|imet|to have
+де'лать|delat|to do
+е'хать|yekhat|to go by vehicle
+ходи'ть|khodit|to walk
+е'здить|yezdit|to travel
+бежа'ть|bezhat|to run
+лета'ть|letat|to fly
+пла'вать|plavat|to swim
+стоя'ть|stoyat|to stand
+сиде'ть|sidet|to sit
+лежа'ть|lezhat|to lie
+спать|spat|to sleep
+учи'ться|uchitsya|to study
+учи'ть|uchit|to teach
+чита'ть|chitat|to read
+писа'ть|pisat|to write
+сказа'ть|skazat|to say
+слу'шать|slushat|to listen
+слы'шать|slyshat|to hear
+ви'деть|videt|to see
+знать|znat|to know
+ду'мать|dumat|to think
+по'мнить|pomnit|to remember
+люби'ть|lyubit|to love
+хоте'ть|khotet|to want
+уме'ть|umet|to know how
+ждать|zhdat|to wait
+иска'ть|iskat|to search
+брать|brat|to take
+дава'ть|davat|to give
+плати'ть|platit|to pay
+сто'ить|stoit|to cost
+убира'ть|ubirat|to clean up
+звони'ть|zvonit|to call
+уходи'ть|ukhodit|to leave
+входи'ть|vkhodit|to enter
+гуля'ть|gulyat|to take a walk
+игра'ть|igrat|to play
+пла'кать|plakat|to cry
+боя'ться|boyatsya|to be afraid
+звать|zvat|to call by name
+класть|klast|to put
+ста'вить|stavit|to stand up
+носи'ть|nosit|to carry
+везти'|vezti|to transport
+держа'ть|derzhat|to hold
+броса'ть|brosat|to throw
+лови'ть|lovit|to catch
+па'дать|padat|to fall
+расти'|rasti|to grow
+меня'ть|menyat|to change
+реша'ть|reshat|to decide
+мечта'ть|mechtat|to dream
+ве'рить|verit|to believe
+проси'ть|prosit|to ask for
+росси'я|rossiya|Russia
+аме'рика|amerika|America
+а'нглия|angliya|England
+фра'нция|frantsiya|France
+ита'лия|italiya|Italy
+испа'ния|ispaniya|Spain
+кита'й|kitay|China
+япо'ния|yaponiya|Japan
+и'ндия|indiya|India
+кана'да|kanada|Canada
+украи'на|ukraina|Ukraine
+по'льша|polsha|Poland
+че'хия|chekhiya|Czechia
+ве'нгрия|vengriya|Hungary
+а'встрия|avstriya|Austria
+шве'ция|shvetsiya|Sweden
+ту'рция|turtsiya|Turkey
+гре'ция|gretsiya|Greece
+еги'пет|yegipet|Egypt
+ме'ксика|meksika|Mexico
+алба'ния|albaniya|Albania
+москва'|moskva|Moscow
+ло'ндон|london|London
+пари'ж|parizh|Paris
+берли'н|berlin|Berlin
+мадри'д|madrid|Madrid
+пра'га|praga|Prague
+варша'ва|varshava|Warsaw
+то'кио|tokio|Tokyo
+пеки'н|pekin|Beijing
+тира'на|tirana|Tirana
+ча'йник|chaynik|kettle
+пылесо'с|pylesos|vacuum cleaner
+розе'тка|rozetka|socket
+про'вод|provod|wire
+батаре'я|batareya|battery
+кно'пка|knopka|button
+што'ры|shtory|curtains
+карти'на|kartina|painting
+конве'рт|konvert|envelope
+ма'рка|marka|stamp
+посы'лка|posylka|parcel
+поку'пка|pokupka|purchase
+ски'дка|skidka|discount
+ка'сса|kassa|cash register
+сда'ча|sdacha|change
+кошелёк|koshelyok|wallet
+витри'на|vitrina|shop window
+о'чередь|ochered|queue
+перехо'д|perekhod|crossing
+тротуа'р|trotuar|sidewalk
+зда'ние|zdaniye|building
+ба'шня|bashnya|tower
+фонта'н|fontan|fountain
+тонне'ль|tonnel|tunnel
+про'бка|probka|traffic jam
+штраф|shtraf|fine
+поли'ция|politsiya|police
+бензи'н|benzin|gasoline
+колесо'|koleso|wheel
+грани'ца|granitsa|border
+тамо'жня|tamozhnya|customs
+тури'ст|turist|tourist
+сувени'р|suvenir|souvenir
+доли'на|dolina|valley
+пещера'|peshchera|cave
+водопа'д|vodopad|waterfall
+пусты'ня|pustynya|desert
+джу'нгли|dzhungli|jungle
+боло'то|boloto|swamp
+вулка'н|vulkan|volcano
+руче'й|ruchey|stream
+волна'|volna|wave
+ра'дуга|raduga|rainbow
+мо'лния|molniya|lightning
+моро'з|moroz|frost
+я'года|yagoda|berry
+ко'рень|koren|root
+сосна'|sosna|pine
+берёза|beryoza|birch
+рома'шка|romashka|daisy
+тюльпа'н|tyulpan|tulip
+реце'пт|retsept|prescription
+на'сморк|nasmork|runny nose
+ка'шель|kashel|cough
+грипп|gripp|flu
+пульс|puls|pulse
+дыха'ние|dykhaniye|breathing
+фами'лия|familiya|surname
+во'зраст|vozrast|age
+мне'ние|mneniye|opinion
+чу'вство|chuvstvo|feeling
+жела'ние|zhelaniye|wish
+страх|strakh|fear
+наде'жда|nadezhda|hope
+дове'рие|doveriye|trust
+успе'х|uspekh|success
+уда'ча|udacha|luck
+вы'бор|vybor|choice
+реше'ние|resheniye|decision
+зна'ние|znaniye|knowledge
+свобо'да|svoboda|freedom
+красота'|krasota|beauty
+творо'г|tvorog|cottage cheese
+смета'на|smetana|sour cream
+кефи'р|kefir|kefir
+йо'гурт|yogurt|yogurt
+те'сто|testo|dough
+варе'нье|varenye|jam
+се'мечки|semechki|sunflower seeds
+фи'ник|finik|date
+ба'нка|banka|jar
+кры'шка|kryshka|lid
+спе'ции|spetsii|spices
+горчи'ца|gorchitsa|mustard
+майоне'з|mayonez|mayonnaise
+ке'тчуп|ketchup|ketchup
+шашлы'к|shashlyk|kebab
+окро'шка|okroshka|cold soup
+сельдь|seld|herring
+лосо'сь|losos|salmon
+туне'ц|tunets|tuna
+кака'о|kakao|cocoa
+стро'ить|stroit|to build
+лома'ть|lomat|to break
+чини'ть|chinit|to repair
+ре'зать|rezat|to cut
+вари'ть|varit|to boil
+жа'рить|zharit|to fry
+стира'ть|stirat|to wash clothes
+гла'дить|gladit|to iron
+снима'ть|snimat|to film
+теря'ть|teryat|to lose
+пря'тать|pryatat|to hide
+обеща'ть|obeshchat|to promise
+спо'рить|sporit|to argue
+умира'ть|umirat|to die
+боле'ть|bolet|to be sick
+лечи'ть|lechit|to treat
+ныря'ть|nyryat|to dive
+цвести'|tsvesti|to bloom
+свети'ть|svetit|to shine
+горе'ть|goret|to burn
+тону'ть|tonut|to sink
+па'хнуть|pakhnut|to smell
+звуча'ть|zvuchat|to sound
+счита'ть|schitat|to count
+гру'бый|grubyy|rude
+че'стный|chestnyy|honest
+лени'вый|lenivyy|lazy
+сме'лый|smelyy|brave
+ще'дрый|shchedryy|generous
+жа'дный|zhadnyy|greedy
+не'рвный|nervnyy|nervous
+смешно'й|smeshnoy|funny
+бу'дущий|budushchiy|future
+про'шлый|proshlyy|past
+бы'вший|byvshiy|former
+ме'стный|mestnyy|local
+о'бщий|obshchiy|common
+ли'чный|lichnyy|personal
+де'тский|detskiy|children's
+морско'й|morskoy|sea
+золото'й|zolotoy|golden
+мя'гкий|myagkiy|soft
+твёрдый|tvyordyy|hard
+гла'дкий|gladkiy|smooth
+о'стрый|ostryy|sharp
+тупо'й|tupoy|dull
+кру'глый|kruglyy|round
+прямо'й|pryamoy|straight
+криво'й|krivoy|crooked
+ме'лкий|melkiy|shallow
+то'лстый|tolstyy|thick
+то'нкий|tonkiy|thin
+мо'крый|mokryy|wet
+сухо'й|sukhoy|dry
+ро'вный|rovnyy|even
+бли'зкий|blizkiy|near
+далёкий|dalyokiy|distant
+ра'нний|ranniy|early
+по'здний|pozdniy|late
+до'рого|dorogo|expensive
+дёшево|dyoshevo|cheaply
+жа'рко|zharko|hot
+хо'лодно|kholodno|cold
+тепло'|teplo|warm
+гро'мко|gromko|loudly
+краси'во|krasivo|beautifully
+ску'чно|skuchno|boring
+вку'сно|vkusno|tasty
+бо'льно|bolno|painful
+ве'село|veselo|fun
+стра'шно|strashno|scary`),
+hard:pw(`привет|privet|hi
+спасибо|spasibo|thank you
+пожалуйста|pozhaluysta|please
+здравствуйте|zdravstvuyte|hello (formal)
+до свидания|do svidaniya|goodbye
+извините|izvinite|excuse me
+университет|universitet|university
+библиотека|biblioteka|library
+завтрак|zavtrak|breakfast
+погода|pogoda|weather
+путешествие|puteshestvie|journey
+ресторан|restoran|restaurant
+как дела|kak dela|how are you?
+меня зовут|menya zovut|my name is
+я не понимаю|ya ne ponimayu|I don’t understand
+где туалет|gde tualet|where is the toilet
+аэропо'рт|aeroport|airport
+вокза'л|vokzal|train station
+гости'ница|gostinitsa|hotel
+магази'н|magazin|shop
+больни'ца|bolnitsa|hospital
+апте'ка|apteka|pharmacy
+остано'вка|ostanovka|bus stop
+прия'тного аппети'та|priyatnogo appetita|enjoy your meal
+до'брый день|dobryy den|good afternoon
+до'брое у'тро|dobroe utro|good morning
+споко'йной но'чи|spokoynoy nochi|good night
+ско'лько сто'ит|skolko stoit|how much does it cost
+бутербро'д|buterbrod|sandwich
+моро'женое|morozhenoye|ice cream
+сковорода'|skovoroda|frying pan
+телеви'зор|televizor|TV
+холоди'льник|kholodilnik|fridge
+полоте'нце|polotentse|towel
+супермарке'т|supermarket|supermarket
+поликли'ника|poliklinika|clinic
+тролле'йбус|trolleybus|trolleybus
+велосипе'д|velosiped|bicycle
+кроссо'вки|krossovki|sneakers
+клавиату'ра|klaviatura|keyboard
+сообще'ние|soobshcheniye|message
+програ'мма|programma|program
+предложе'ние|predlozheniye|sentence
+профе'ссия|professiya|profession
+полице'йский|politseyskiy|police officer
+нача'льник|nachalnik|boss
+температу'ра|temperatura|temperature
+лека'рство|lekarstvo|medicine
+ора'нжевый|oranzhevyy|orange
+фиоле'товый|fioletovyy|purple
+кори'чневый|korichnevyy|brown
+результа'т|rezultat|result
+опа'сность|opasnost|danger
+баскетбо'л|basketbol|basketball
+ма'ленький|malenkiy|small
+ме'дленный|medlennyy|slow
+прохла'дный|prokhladnyy|cool
+счастли'вый|schastlivyy|happy
+после'дний|posledniy|last
+сле'дующий|sleduyushchiy|next
+интере'сный|interesnyy|interesting
+пра'вильный|pravilnyy|correct
+непра'вильный|nepravilnyy|incorrect
+свобо'дный|svobodnyy|free
+одина'ковый|odinakovyy|identical
+англи'йский|angliyskiy|English
+оди'ннадцать|odinnadtsat|eleven
+двена'дцать|dvenadtsat|twelve
+трина'дцать|trinadtsat|thirteen
+четы'рнадцать|chetyrnadtsat|fourteen
+пятна'дцать|pyatnadtsat|fifteen
+шестна'дцать|shestnadtsat|sixteen
+семна'дцать|semnadtsat|seventeen
+восемна'дцать|vosemnadtsat|eighteen
+девятна'дцать|devyatnadtsat|nineteen
+пятьдеся'т|pyatdesyat|fifty
+шестьдеся'т|shestdesyat|sixty
+се'мьдесят|semdesyat|seventy
+во'семьдесят|vosemdesyat|eighty
+девяно'сто|devyanosto|ninety
+понеде'льник|ponedelnik|Monday
+воскресе'нье|voskresenye|Sunday
+день рожде'ния|den rozhdeniya|birthday
+расписа'ние|raspisaniye|schedule
+потому' что|potomu chto|because
+спра'шивать|sprashivat|to ask
+нра'виться|nravitsya|to like
+продава'ть|prodavat|to sell
+открыва'ть|otkryvat|to open
+закрыва'ть|zakryvat|to close
+зака'нчивать|zakanchivat|to finish
+приходи'ть|prikhodit|to come
+приезжа'ть|priyezzhat|to arrive
+возвраща'ться|vozvrashchatsya|to return
+танцева'ть|tantsevat|to dance
+улыба'ться|ulybatsya|to smile
+беспоко'иться|bespokoitsya|to worry
+ра'доваться|radovatsya|to rejoice
+встреча'ть|vstrechat|to meet
+знако'миться|znakomitsya|to get acquainted
+про'бовать|probovat|to try
+стара'ться|staratsya|to try hard
+наде'яться|nadeyatsya|to hope
+благодари'ть|blagodarit|to thank
+разреша'ть|razreshat|to allow
+запреща'ть|zapreshchat|to forbid
+финля'ндия|finlyandiya|Finland
+австра'лия|avstraliya|Australia
+петербу'рг|peterburg|Petersburg
+братисла'ва|bratislava|Bratislava
+до'брый ве'чер|dobryy vecher|good evening
+до за'втра|do zavtra|see you tomorrow
+до встре'чи|do vstrechi|see you soon
+всего' хоро'шего|vsego khoroshego|all the best
+с днём рожде'ния|s dnyom rozhdeniya|happy birthday
+с но'вым го'дом|s novym godom|happy New Year
+как вас зову'т|kak vas zovut|what is your name
+отку'да вы|otkuda vy|where are you from
+я из слова'кии|ya iz slovakii|I am from Slovakia
+я говорю' немно'го|ya govoryu nemnogo|I speak a little
+я не зна'ю|ya ne znayu|I do not know
+повтори'те пожа'луйста|povtorite pozhaluysta|please repeat
+говори'те ме'дленнее|govorite medlenneye|speak more slowly
+что э'то|chto eto|what is this
+ско'лько вре'мени|skolko vremeni|what time is it
+где нахо'дится|gde nakhoditsya|where is
+как пройти'|kak proyti|how do I get to
+у меня' есть|u menya yest|I have
+мне нра'вится|mne nravitsya|I like
+я хочу'|ya khochu|I want
+я люблю'|ya lyublyu|I love
+мо'жно войти'|mozhno voyti|may I come in
+осторо'жно|ostorozhno|careful
+бу'дьте здоро'вы|budte zdorovy|bless you
+за ва'ше здоро'вье|za vashe zdorovye|cheers
+добро' пожа'ловать|dobro pozhalovat|welcome
+о'чень прия'тно|ochen priyatno|nice to meet you
+не за что|ne za chto|do not mention it
+всё хорошо'|vsyo khorosho|everything is fine
+хоро'шего дня|khoroshego dnya|have a nice day
+счастли'вого пути'|schastlivogo puti|have a good trip
+отли'чная иде'я|otlichnaya ideya|great idea
+мне жаль|mne zhal|I am sorry
+ско'лько вам лет|skolko vam let|how old are you
+я студе'нт|ya student|I am a student
+фотогра'фия|fotografiya|photograph
+перекрёсток|perekryostok|crossroads
+на'бережная|naberezhnaya|embankment
+экску'рсия|ekskursiya|excursion
+посо'льство|posolstvo|embassy
+подсо'лнух|podsolnukh|sunflower
+настрое'ние|nastroyeniye|mood
+возмо'жность|vozmozhnost|opportunity
+образова'ние|obrazovaniye|education
+бога'тство|bogatstvo|wealth
+гото'виться|gotovitsya|to prepare
+сме'шивать|smeshivat|to mix
+фотографи'ровать|fotografirovat|to photograph
+отправля'ть|otpravlyat|to send
+пока'зывать|pokazyvat|to show
+объясня'ть|obyasnyat|to explain
+повторя'ть|povtoryat|to repeat
+переводи'ть|perevodit|to translate
+расска'зывать|rasskazyvat|to tell
+соглаша'ться|soglashatsya|to agree
+ссо'риться|ssoritsya|to quarrel
+рожда'ться|rozhdatsya|to be born
+опа'здывать|opazdyvat|to be late
+торопи'ться|toropitsya|to hurry
+путеше'ствовать|puteshestvovat|to travel
+охо'титься|okhotitsya|to hunt
+станови'ться|stanovitsya|to become
+остава'ться|ostavatsya|to stay
+слу'чаться|sluchatsya|to happen
+сра'внивать|sravnivat|to compare
+проверя'ть|proveryat|to check
+исправля'ть|ispravlyat|to correct
+споко'йный|spokoynyy|calm
+серьёзный|seryoznyy|serious
+популя'рный|populyarnyy|popular
+знамени'тый|znamenityy|famous
+изве'стный|izvestnyy|well-known
+настоя'щий|nastoyashchiy|real
+городско'й|gorodskoy|urban
+деревя'нный|derevyannyy|wooden
+сере'бряный|serebryanyy|silver
+стекля'нный|steklyannyy|glass
+квадра'тный|kvadratnyy|square
+вчера'шний|vcherashniy|yesterday's
+сего'дняшний|segodnyashniy|today's
+интере'сно|interesno|interesting
+как тебя' зову'т|kak tebya zovut|what is your name
+я живу' в|ya zhivu v|I live in
+где ты живёшь|gde ty zhivyosh|where do you live
+что ты де'лаешь|chto ty delayesh|what are you doing
+мне нужна' по'мощь|mne nuzhna pomoshch|I need help
+я потеря'лся|ya poteryalsya|I am lost
+где банкома'т|gde bankomat|where is the ATM
+да'йте счёт|dayte schyot|give me the bill
+оди'н биле'т|odin bilet|one ticket
+я го'лоден|ya goloden|I am hungry
+я хочу' пить|ya khochu pit|I am thirsty
+мне хо'лодно|mne kholodno|I am cold
+мне жа'рко|mne zharko|I am hot
+у меня' боли'т голова'|u menya bolit golova|I have a headache
+я уста'л|ya ustal|I am tired
+ско'лько э'то сто'ит|skolko eto stoit|how much is this
+э'то о'чень до'рого|eto ochen dorogo|this is very expensive
+оди'н моме'нт|odin moment|one moment
+я понима'ю|ya ponimayu|I understand
+о'чень хорошо'|ochen khorosho|very good
+э'то далеко'|eto daleko|it is far
+э'то ря'дом|eto ryadom|it is nearby
+стира'льная маши'на|stiralnaya mashina|washing machine
+обезья'на|obezyana|monkey
+крокоди'л|krokodil|crocodile
+черепа'ха|cherepakha|turtle
+гу'сеница|gusenitsa|caterpillar
+макаро'ны|makarony|pasta
+карто'шка|kartoshka|potato
+виногра'д|vinograd|grapes
+клубни'ка|klubnika|strawberry
+пельме'ни|pelmeni|dumplings
+кастрю'ля|kastryulya|saucepan
+кварти'ра|kvartira|apartment
+ле'стница|lestnitsa|stairs
+расчёска|raschyoska|comb
+вертолёт|vertolyot|helicopter
+мотоци'кл|mototsikl|motorcycle
+грузови'к|gruzovik|truck
+футбо'лка|futbolka|T-shirt
+перча'тки|perchatki|gloves
+интерне'т|internet|internet
+карандаш'|karandash|pencil
+води'тель|voditel|driver
+худо'жник|khudozhnik|artist
+писа'тель|pisatel|writer
+продаве'ц|prodavets|salesperson
+официа'нт|ofitsiant|waiter
+дире'ктор|direktor|director
+компа'ния|kompaniya|company
+здоро'вье|zdorovye|health
+табле'тка|tabletka|pill
+середи'на|seredina|middle
+разгово'р|razgovor|conversation
+привы'чка|privychka|habit
+пробле'ма|problema|problem
+культу'ра|kultura|culture
+краси'вый|krasivyy|beautiful
+коро'ткий|korotkiy|short
+холо'дный|kholodnyy|cold
+гру'стный|grustnyy|sad
+голо'дный|golodnyy|hungry
+здоро'вый|zdorovyy|healthy
+стра'нный|strannyy|strange
+откры'тый|otkrytyy|open
+закры'тый|zakrytyy|closed
+два'дцать|dvadtsat|twenty
+три'дцать|tridtsat|thirty
+полови'на|polovina|half
+сентя'брь|sentyabr|September
+пра'здник|prazdnik|holiday
+выходны'е|vykhodnyye|weekend
+ме'дленно|medlenno|slowly
+наве'рное|navernoye|probably
+возмо'жно|vozmozhno|possibly
+встава'ть|vstavat|to get up
+рабо'тать|rabotat|to work
+говори'ть|govorit|to speak
+отвеча'ть|otvechat|to answer
+смотре'ть|smotret|to watch
+понима'ть|ponimat|to understand
+забыва'ть|zabyvat|to forget
+находи'ть|nakhodit|to find
+покупа'ть|pokupat|to buy
+гото'вить|gotovit|to cook
+начина'ть|nachinat|to begin
+помога'ть|pomogat|to help
+выходи'ть|vykhodit|to exit
+отдыха'ть|otdykhat|to rest
+рисова'ть|risovat|to draw
+смея'ться|smeyatsya|to laugh
+называ'ть|nazyvat|to name
+выбира'ть|vybirat|to choose
+герма'ния|germaniya|Germany
+слова'кия|slovakiya|Slovakia
+норве'гия|norvegiya|Norway
+брази'лия|braziliya|Brazil
+будапе'шт|budapesht|Budapest
+помоги'те|pomogite|help
+откры'тка|otkrytka|postcard
+ка'рточка|kartochka|card
+нали'чные|nalichnyye|cash
+светофо'р|svetofor|traffic light
+па'мятник|pamyatnik|monument
+проспе'кт|prospekt|avenue
+переу'лок|pereulok|alley
+парко'вка|parkovka|parking
+пожа'рный|pozharnyy|firefighter
+просту'да|prostuda|cold
+хара'ктер|kharakter|character
+уваже'ние|uvazheniye|respect
+терпе'ние|terpeniye|patience
+сме'лость|smelost|courage
+креве'тка|krevetka|shrimp
+собира'ть|sobirat|to collect
+налива'ть|nalivat|to pour
+вытира'ть|vytirat|to wipe
+получа'ть|poluchat|to receive
+отдава'ть|otdavat|to give back
+одолжи'ть|odolzhit|to lend
+мири'ться|miritsya|to make peace
+целова'ть|tselovat|to kiss
+обнима'ть|obnimat|to hug
+жени'ться|zhenitsya|to get married
+успева'ть|uspevat|to be in time
+ночева'ть|nochevat|to stay overnight
+загора'ть|zagorat|to sunbathe
+каза'ться|kazatsya|to seem
+измеря'ть|izmeryat|to measure
+ве'жливый|vezhlivyy|polite
+семе'йный|semeynyy|family
+се'льский|selskiy|rural
+желе'зный|zheleznyy|iron
+бума'жный|bumazhnyy|paper
+глубо'кий|glubokiy|deep`)};
+const SEN={easy:pw(`я студе'нт|ya student|I am a student
+ты врач|ty vrach|you are a doctor
+он у'чится|on uchitsya|he studies
+она' рабо'тает|ona rabotayet|she works
+мы до'ма|my doma|we are at home
+вы тут|vy tut|you are here
+они' там|oni tam|they are there
+э'то мой дом|eto moy dom|this is my house
+э'то моя' ма'ма|eto moya mama|this is my mom
+э'то мой друг|eto moy drug|this is my friend
+где мой ключ|gde moy klyuch|where is my key
+вот мой телефо'н|vot moy telefon|here is my phone
+я люблю' чай|ya lyublyu chay|I love tea
+я люблю' ко'фе|ya lyublyu kofe|I love coffee
+он пьёт во'ду|on pyot vodu|he drinks water
+она' чита'ет кни'гу|ona chitayet knigu|she reads a book
+мы едим суп|my yedim sup|we eat soup
+я хочу' есть|ya khochu yest|I want to eat
+я хочу' спать|ya khochu spat|I want to sleep
+ма'ма до'ма|mama doma|mom is at home
+па'па на рабо'те|papa na rabote|dad is at work
+брат в шко'ле|brat v shkole|my brother is at school
+сестра' в па'рке|sestra v parke|my sister is in the park
+кот спит|kot spit|the cat is sleeping
+соба'ка бежи'т|sobaka bezhit|the dog is running
+пти'ца поёт|ptitsa poyot|the bird is singing
+идёт дождь|idyot dozhd|it is raining
+идёт снег|idyot sneg|it is snowing
+сего'дня жа'рко|segodnya zharko|it is hot today
+за'втра суббо'та|zavtra subbota|tomorrow is Saturday
+сейча'с у'тро|seychas utro|it is morning now
+э'то о'чень вку'сно|eto ochen vkusno|this is very tasty
+там но'вый магази'н|tam novyy magazin|there is a new shop there
+здесь хоро'шее ме'сто|zdes khorosheye mesto|this is a good place
+вода' холо'дная|voda kholodnaya|the water is cold
+чай горя'чий|chay goryachiy|the tea is hot
+дом большо'й|dom bolshoy|the house is big
+маши'на но'вая|mashina novaya|the car is new
+пого'да хоро'шая|pogoda khoroshaya|the weather is good
+я иду' домо'й|ya idu domoy|I am going home
+я зна'ю э'то|ya znayu eto|I know this
+как твои' дела'|kak tvoi dela|how are you
+спаси'бо большо'е|spasibo bolshoye|thank you very much
+мой друг до'ма|moy drug doma|my friend is at home
+вот на'ша кварти'ра|vot nasha kvartira|here is our apartment
+меня' зову'т а'нна|menya zovut anna|my name is Anna
+меня' зову'т том|menya zovut tom|my name is Tom
+принеси'те пожа'луйста счёт|prinesite pozhaluysta schyot|please bring the bill
+он хоро'ший инжене'р|on khoroshiy inzhener|he is a good engineer
+она' краси'вая де'вушка|ona krasivaya devushka|she is a beautiful girl
+я о'чень уста'л|ya ochen ustal|I am very tired
+соба'ка лю'бит гуля'ть|sobaka lyubit gulyat|the dog likes to go for walks
+ключ на столе'|klyuch na stole|the key is on the table
+телефо'н в су'мке|telefon v sumke|the phone is in the bag
+э'то хоро'шая иде'я|eto khoroshaya ideya|this is a good idea
+он всегда' опа'здывает|on vsegda opazdyvayet|he is always late
+она' ре'дко звони'т|ona redko zvonit|she rarely calls
+ба'бушка печёт пирожки'|babushka pechyot pirozhki|grandmother is baking pies`),medium:pw(`у меня' есть соба'ка|u menya yest sobaka|I have a dog
+у тебя' есть брат|u tebya yest brat|you have a brother
+у нас есть вре'мя|u nas yest vremya|we have time
+мы идём в парк|my idyom v park|we are going to the park
+ты идёшь на рабо'ту|ty idyosh na rabotu|you are going to work
+она' е'дет в го'род|ona yedet v gorod|she is going to the city
+он е'дет в москву'|on yedet v moskvu|he is going to Moscow
+у меня' всё хорошо'|u menya vsyo khorosho|everything is fine with me
+мне два'дцать пять лет|mne dvadtsat pyat let|I am twenty-five years old
+я живу' в братисла'ве|ya zhivu v bratislave|I live in Bratislava
+мой брат живёт в берли'не|moy brat zhivyot v berline|my brother lives in Berlin
+мы живём в большо'м до'ме|my zhivyom v bolshom dome|we live in a big house
+у меня' больша'я семья'|u menya bolshaya semya|I have a big family
+мой оте'ц рабо'тает врачо'м|moy otets rabotayet vrachom|my father works as a doctor
+моя' ма'ма гото'вит у'жин|moya mama gotovit uzhin|my mom is cooking dinner
+я пью чай с са'харом|ya pyu chay s sakharom|I drink tea with sugar
+она' лю'бит чёрный ко'фе|ona lyubit chyornyy kofe|she likes black coffee
+мы за'втракаем в во'семь часо'в|my zavtrakayem v vosem chasov|we have breakfast at eight o'clock
+в суббо'ту я отдыха'ю до'ма|v subbotu ya otdykhayu doma|on Saturday I rest at home
+сего'дня о'чень холо'дный день|segodnya ochen kholodnyy den|today is a very cold day
+зимо'й здесь мно'го сне'га|zimoy zdes mnogo snega|in winter there is a lot of snow here
+ле'том мы е'дем на мо'ре|letom my yedem na more|in summer we go to the sea
+вчера' мы бы'ли в теа'тре|vchera my byli v teatre|yesterday we were at the theater
+за'втра я иду' в магази'н|zavtra ya idu v magazin|tomorrow I am going to the shop
+где нахо'дится ближа'йшая апте'ка|gde nakhoditsya blizhayshaya apteka|where is the nearest pharmacy
+скажи'те пожа'луйста где вокза'л|skazhite pozhaluysta gde vokzal|please tell me where the station is
+как дойти' до це'нтра|kak doyti do tsentra|how do I get to the center
+э'тот авто'бус идёт в центр|etot avtobus idyot v tsentr|this bus goes to the center
+оди'н биле'т до москвы'|odin bilet do moskvy|one ticket to Moscow
+ско'лько сто'ит э'та кни'га|skolko stoit eta kniga|how much does this book cost
+у вас есть кра'сное вино'|u vas yest krasnoye vino|do you have red wine
+да'йте мне чай и торт|dayte mne chay i tort|give me tea and cake
+я возьму' э'тот сала'т|ya vozmu etot salat|I will take this salad
+я учу' ру'сский язы'к|ya uchu russkiy yazyk|I am learning Russian
+э'то о'чень тру'дный язы'к|eto ochen trudnyy yazyk|this is a very difficult language
+моя' рабо'та о'чень интере'сная|moya rabota ochen interesnaya|my job is very interesting
+э'то мой лу'чший друг|eto moy luchshiy drug|this is my best friend
+у нас мно'го рабо'ты|u nas mnogo raboty|we have a lot of work
+мы идём гуля'ть в парк|my idyom gulyat v park|we are going for a walk in the park
+де'ти игра'ют во дворе'|deti igrayut vo dvore|the children are playing in the yard
+ко'шка спит на дива'не|koshka spit na divane|the cat is sleeping on the sofa
+пти'цы лета'ют в не'бе|ptitsy letayut v nebe|birds fly in the sky
+на столе' лежи'т кни'га|na stole lezhit kniga|a book is lying on the table
+ру'чка у меня' в карма'не|ruchka u menya v karmane|the pen is in my pocket
+в магази'не мно'го люде'й|v magazine mnogo lyudey|there are many people in the shop
+я о'чень люблю' му'зыку|ya ochen lyublyu muzyku|I really love music
+вечеро'м мы смо'трим фильм|vecherom my smotrim film|in the evening we watch a film
+у меня' боли'т спина'|u menya bolit spina|my back hurts
+мы живём недалеко' от це'нтра|my zhivyom nedaleko ot tsentra|we live not far from the center
+э'то далеко' от гости'ницы|eto daleko ot gostinitsy|this is far from the hotel
+он купи'л но'вую маши'ну|on kupil novuyu mashinu|he bought a new car
+она' чита'ет интере'сную кни'гу|ona chitayet interesnuyu knigu|she is reading an interesting book
+мой друг у'чится в университе'те|moy drug uchitsya v universitete|my friend studies at the university
+я заказа'ю суп и сала'т|ya zakazayu sup i salat|I will order soup and salad
+мы пьём чай на ку'хне|my pyom chay na kukhne|we drink tea in the kitchen
+утром я пью ко'фе|utrom ya pyu kofe|in the morning I drink coffee
+по'сле у'жина мы гуля'ем|posle uzhina my gulyayem|after dinner we take a walk
+де'душка живёт в дере'вне|dedushka zhivyot v derevne|grandfather lives in a village
+когда' отправля'ется сле'дующий по'езд|kogda otpravlyayetsya sleduyushchiy poyezd|when does the next train leave
+помоги'те пожа'луйста мне нужна' по'мощь|pomogite pozhaluysta mne nuzhna pomoshch|please help me I need help
+мне ну'жно к врачу'|mne nuzhno k vrachu|I need to see a doctor
+ле'том здесь мно'го тури'стов|letom zdes mnogo turistov|in summer there are many tourists here
+моя' сестра' рабо'тает в больни'це|moya sestra rabotayet v bolnitse|my sister works in a hospital
+повтори'те пожа'луйста ещё раз ме'дленнее|povtorite pozhaluysta yeshchyo raz medlenneye|please repeat once more more slowly
+ты мо'жешь мне помо'чь|ty mozhesh mne pomoch|can you help me
+мне нра'вится э'тот краси'вый го'род|mne nravitsya etot krasivyy gorod|I like this beautiful city
+вчера' шёл дождь весь день|vchera shyol dozhd ves den|it rained all day yesterday
+когда' у тебя' день рожде'ния|kogda u tebya den rozhdeniya|when is your birthday
+э'то бы'ло о'чень интере'сное путеше'ствие|eto bylo ochen interesnoye puteshestviye|this was a very interesting trip`),hard:pw(`я хочу' заказа'ть сто'лик на двои'х|ya khochu zakazat stolik na dvoikh|I want to book a table for two
+извини'те вы не зна'ете где нахо'дится метро'|izvinite vy ne znayete gde nakhoditsya metro|excuse me do you know where the metro is
+скажи'те пожа'луйста как пройти' к гости'нице|skazhite pozhaluysta kak proyti k gostinitse|please tell me how to get to the hotel
+мне нужна' ко'мната на три но'чи|mne nuzhna komnata na tri nochi|I need a room for three nights
+в на'шем но'мере нет горя'чей воды'|v nashem nomere net goryachey vody|there is no hot water in our room
+ско'лько вре'мени идёт по'езд до берли'на|skolko vremeni idyot poyezd do berlina|how long does the train to Berlin take
+я потеря'л свой па'спорт и су'мку|ya poteryal svoy pasport i sumku|I lost my passport and my bag
+у меня' боли'т голова' и го'рло|u menya bolit golova i gorlo|I have a headache and a sore throat
+где мо'жно купи'ть биле'ты на конце'рт|gde mozhno kupit bilety na kontsert|where can I buy tickets for the concert
+я люблю' чита'ть кни'ги по вечера'м|ya lyublyu chitat knigi po vecheram|I like to read books in the evenings
+по выходны'м мы е'здим на да'чу|po vykhodnym my yezdim na dachu|on weekends we go to the country house
+мой брат у'чится в большо'м университе'те|moy brat uchitsya v bolshom universitete|my brother studies at a big university
+в на'шем го'роде о'чень краси'вый парк|v nashem gorode ochen krasivyy park|there is a very beautiful park in our city
+мы с дру'гом идём в кино' сего'дня ве'чером|my s drugom idyom v kino segodnya vecherom|my friend and I are going to the cinema this evening
+он купи'л но'вый компью'тер и телефо'н|on kupil novyy kompyuter i telefon|he bought a new computer and a phone
+она' сказа'ла что за'втра бу'дет хоро'шая пого'да|ona skazala chto zavtra budet khoroshaya pogoda|she said that tomorrow the weather will be good
+я не по'нял что вы сказа'ли|ya ne ponyal chto vy skazali|I did not understand what you said
+мы до'лго жда'ли авто'бус на остано'вке|my dolgo zhdali avtobus na ostanovke|we waited a long time for the bus at the stop
+в пя'тницу ве'чером мы идём в рестора'н|v pyatnitsu vecherom my idyom v restoran|on Friday evening we are going to a restaurant
+э'тот рестора'н о'чень изве'стный в го'роде|etot restoran ochen izvestnyy v gorode|this restaurant is very well known in the city
+я о'чень хочу' пое'хать в росси'ю|ya ochen khochu poyekhat v rossiyu|I really want to go to Russia
+по'сле рабо'ты я всегда' иду' домо'й пешко'м|posle raboty ya vsegda idu domoy peshkom|after work I always walk home
+у меня' есть ста'рая маши'на но она' хорошо' е'здит|u menya yest staraya mashina no ona khorosho yezdit|I have an old car but it runs well
+в э'том году' мы е'дем в испа'нию|v etom godu my yedem v ispaniyu|this year we are going to Spain
+сего'дня о'чень краси'вая пого'да и мы идём на пляж|segodnya ochen krasivaya pogoda i my idyom na plyazh|the weather is very beautiful today and we are going to the beach
+зимо'й в росси'и о'чень хо'лодно и мно'го сне'га|zimoy v rossii ochen kholodno i mnogo snega|in winter in Russia it is very cold and there is a lot of snow
+я изуча'ю ру'сский язы'к уже' оди'н ме'сяц|ya izuchayu russkiy yazyk uzhe odin mesyats|I have been studying Russian for one month already
+мы о'чень до'лго иска'ли хоро'шую гости'ницу|my ochen dolgo iskali khoroshuyu gostinitsu|we searched for a good hotel for a very long time
+моя' ба'бушка гото'вит са'мые вку'сные пирожки'|moya babushka gotovit samyye vkusnyye pirozhki|my grandmother makes the tastiest pies
+мой оте'ц люби'т чита'ть газе'ты по утра'м|moy otets lyubit chitat gazety po utram|my father likes to read newspapers in the mornings
+у нас в кварти'ре две ко'мнаты и больша'я ку'хня|u nas v kvartire dve komnaty i bolshaya kukhnya|our apartment has two rooms and a big kitchen
+в воскресе'нье мы всегда' обе'даем у ба'бушки|v voskresenye my vsegda obedayem u babushki|on Sunday we always have lunch at grandmother's
+э'тот магази'н откры'т с девяти' до восьми' часо'в|etot magazin otkryt s devyati do vosmi chasov|this shop is open from nine to eight o'clock
+мне ну'жно купи'ть хлеб молоко' и сыр|mne nuzhno kupit khleb moloko i syr|I need to buy bread milk and cheese
+в на'шем па'рке мно'го дере'вьев и цвето'в|v nashem parke mnogo derevyev i tsvetov|there are many trees and flowers in our park
+я не могу' найти' мой ключ и телефо'н|ya ne mogu nayti moy klyuch i telefon|I cannot find my key and phone
+э'та кни'га о'чень интере'сная и не дорога'я|eta kniga ochen interesnaya i ne dorogaya|this book is very interesting and not expensive
+де'ти лю'бят игра'ть во дворе' по'сле шко'лы|deti lyubyat igrat vo dvore posle shkoly|children like to play in the yard after school
+в апре'ле здесь тепло' а в январе' о'чень хо'лодно|v aprele zdes teplo a v yanvare ochen kholodno|in April it is warm here and in January it is very cold
+мой друг рабо'тает в большо'й компа'нии в москве'|moy drug rabotayet v bolshoy kompanii v moskve|my friend works at a big company in Moscow
+мы пое'дем на по'езде в пра'гу и в вену|my poyedem na poyezde v pragu i v venu|we will go by train to Prague and to Vienna`)};
+const LV=[['easy','Easy'],['medium','Medium'],['hard','Hard']];
+const CAT=[['letters','Letters'],['words','Words'],['sent','Sentences']];
+const LM=[['sound','Letter sounds'],['look','Look-alikes']];
+const WM=[['word','Pronounce'],['type','Latin typing'],['ru','Write Russian']];
+
+let S={m:Array(33).fill(0),d:Array(33).fill(0),un:[],snd:0,wd:{},log:{},goal:20,a:0,c:0,days:0,day:'',theme:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('azbuka2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('azbuka2',JSON.stringify(S))}catch(e){}};
+let up=true,cur='alphabet',sel=0,si=0,lvl='easy';
+const today=()=>Math.floor(Date.now()/864e5);
+const share=k=>GR[k][1].filter(i=>S.m[i]>=3).length/GR[k][1].length;
+const isOp=k=>k===0||share(k-1)>=.6||S.un.includes(k);
+const UI=()=>GR.flatMap((x,k)=>isOp(k)?x[1]:[]);
+const wpool=l=>{const U=new Set(UI().map(i=>LD[i].lo)),ok=w=>[...w.pl].every(c=>c===' '||U.has(c)),sen=Q.cat==='sent',base=(sen?SEN:W)[l];let a=base.filter(ok);FBK=a.length<(sen?4:10);if(FBK)a=sen?base.slice():W.easy.filter(ok);return a};
+const wpick=L=>{let u=L.filter(w=>!Q.used.has(w.pl));if(!u.length)u=L.slice();const d=u.filter(w=>S.wd[w.pl]&&S.wd[w.pl].d<=today()),a=d.length?d:u,w=a[Math.random()*a.length|0];Q.used.add(w.pl);return w};
+const nz=s=>s.toLowerCase().split(/\s+/).map(w=>w.replace(/[^a-z]/g,'').replace(/shch|sch|shh/g,'1').replace(/sh/g,'2').replace(/zh/g,'3').replace(/kh/g,'4').replace(/ts/g,'5').replace(/ch/g,'6').replace(/[hc]/g,m=>m==='h'?'4':'5').replace(/(iy|ij|ii|yy)$/,'y').replace(/(.)\1/g,'$1')).join('');
+const ye=s=>s.replace(/ё/g,'е');
+let FBK=false;const fbNote=()=>{wpool(lvl);return FBK&&Q.cat==='sent'?'<p class="hint" style="margin:-.4rem 0 .8rem">Some of these sentences use letters you have not unlocked yet.</p>':FBK&&lvl!=='easy'?`<p class="hint" style="margin:-.4rem 0 .8rem">Not enough unlocked letters for ${lvl} words yet, so these are Easy words.</p>`:''};
+function bump(){const k=new Date().toLocaleDateString('en-CA');S.log[k]=(S.log[k]||0)+1;if(S.day!==k){S.days=S.day===new Date(Date.now()-864e5).toLocaleDateString('en-CA')?S.days+1:1;S.day=k}if(S.log[k]===S.goal)toast('Daily goal reached. Nice work.');save()}
+const SETS=[[2,14,17,18,20,22],[9,10],[25,26],[27,28,29],[23,24],[5,30],[5,6],[7,8],[1,2],[4,12],[3,19]];
+const LOOK={в:['b','w','p'],е:['e','c','yo'],н:['h','m','p'],р:['p','b','d'],с:['c','k','z'],у:['y','v','oo'],х:['x','h','k'],и:['n','u','y'],й:['i','n','u'],ы:['bl','b','i'],ь:['b','hard sign','r'],ъ:['b','soft sign','t'],б:['6','g','v'],г:['r','l','t'],д:['a','g','l'],з:['3','e','s'],ж:['k','x','sh'],л:['n','a','m'],п:['n','r','t'],ф:['p','o','b'],ц:['u','ch','sh'],ч:['4','u','y'],ш:['w','m','ch'],щ:['w','sh','ts'],э:['3','s','ye'],ю:['io','u','yo'],я:['r','ye','a'],ё:['e','ye','o']};
+const lk=()=>UI().filter(x=>LOOK[LD[x].lo]&&LOOK[LD[x].lo].length);
+const nextIdx=()=>{const i=ORD.findIndex(x=>S.m[x]<3);return i<0?0:i};
+const WEL=`<div class="card wel"><b>Welcome to Азбука</b><p>You will learn the 33 letters in four small groups. Start with five you already half know: А, К, М, О, Т. Study a letter, then test yourself in the Quiz tab.</p><div class="row"><button class="pri" data-a="cont">Start with the first letter</button><button data-a="hide">Not now</button></div></div>`;
+const wsrs=(p,ok)=>{const w=S.wd[p]||(S.wd[p]={m:0,d:0});w.m=ok?Math.min(3,w.m+1):Math.max(0,w.m-1);w.d=today()+(ok?[0,1,3,7][w.m]:0)};
+const KR=['йцукенгшщзхъ','фывапролджэ','ячсмитьбю'];
+const kb=()=>KR.map(r=>`<div class="kr">${[...r].map(c=>`<button data-a="key" data-v="${c}">${cs(c)}</button>`).join('')}</div>`).join('')+`<div class="kr"><button data-a="key" data-v="ё">${cs('ё')}</button><button class="w" data-a="key" data-v=" " aria-label="Space">space</button><button data-a="key" data-v="⌫" aria-label="Delete">⌫</button></div>`;
+function goalHTML(){const k=d=>new Date(Date.now()-d*864e5).toLocaleDateString('en-CA'),n=S.log[k(0)]||0,p=Math.min(1,n/S.goal),r=34,c=2*Math.PI*r;let cal='';
+ const dw=(new Date().getDay()+6)%7;for(let i=28+dw;i>=dw-6;i--){if(i<0){cal+='<i style="opacity:0"></i>';continue}const v=S.log[k(i)]||0;cal+=`<i class="${v>=S.goal?'h3':v>=S.goal/2?'h2':v?'h1':''}" title="${k(i)}: ${v} activities"></i>`}
+ return`<div class="goal"><button class="ring" data-a="goal" aria-label="Daily goal: ${n} of ${S.goal} activities. Tap to change the goal"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--soft)" stroke-width="8"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${p>=1?'var(--good)':'var(--ac)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 40 40)"/></svg><b>${n}</b><small>of ${S.goal}</small></button><div><div class="meta">Today’s goal and your last 5 weeks (Mon to Sun)</div><div class="cal">${cal}</div></div></div>`}
+function sndUI(){const b=$('#snd');b.textContent=S.snd?'🔊':'🔇';b.setAttribute('aria-pressed',!!S.snd);b.classList.toggle('on',!!S.snd)}
+const g=l=>up?l.up:l.lo, cs=t=>up?t.toUpperCase():t.toLowerCase();
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fs=(n,mx)=>Math.min(mx,Math.max(1.5,30/n))+'rem';
+const chips=(items,act,on)=>`<div class="chips">${items.map(([k,t])=>`<button class="chip" aria-pressed="${on===k}" data-a="${act}" data-v="${k}">${t}</button>`).join('')}</div>`;
+const trap=l=>LAT[l.lo]?`<em>Looks like Latin “${LAT[l.lo]}”, but it says “${l.tr}”.</em>`:'';
+
+/* ── audio ── */
+let voice=null,warned=false;
+const hasTTS='speechSynthesis' in window;
+function pickVoice(){voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ru'))||null}
+if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let hinted=0;const soundHint=()=>{if(!hinted){hinted=1;toast('Sound is off. Tap the speaker icon to turn it on.')}};
+function say(t,a){if(!S.snd){if(!a)soundHint();return}
+  if(!hasTTS)return toast('This browser can’t play audio.');
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';u.rate=.8;
+  if(voice)u.voice=voice;
+  else if(!warned&&speechSynthesis.getVoices().length){warned=true;toast('No Russian voice found. Add one in your device’s speech settings.')}
+  speechSynthesis.speak(u);
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)}
+
+/* ── alphabet ── */
+function drawAlpha(){
+  const done=S.m.filter(x=>x>=3).length,acc=S.a?Math.round(S.c/S.a*100)+'%':'–',due=UI().filter(i=>S.m[i]>0&&S.d[i]<=today()).length+Object.values(S.wd).filter(w=>w.d<=today()).length;
+  $('#alphabet').innerHTML=goalHTML()+`<div class="stats"><div><b>${done}<small>/33</small></b>letters mastered</div><div><b>${due}</b>due for review</div><div><b>${S.days}</b>day streak</div><div><b>${acc}</b>quiz accuracy</div></div>
+  <div class="bar"><i style="width:${done/33*100}%"></i></div>
+  ${(!S.seen&&!S.a&&S.m.every(x=>!x))?WEL:`<div class="row" style="justify-content:flex-start;margin:0 0 1rem">${S.m.some(x=>x<3)?'<button class="pri" data-a="cont">Continue: '+g(LD[ORD[nextIdx()]])+'</button>':''}${due?'<button data-a="rev">Review now ('+due+')</button>':''}</div>`}<div class="peek">${peek()}</div>
+  ${GR.map(([t,ix],k)=>`<div class="${isOp(k)?'op':'lock'}"><div class="grp"><b>${t}</b><span>${isOp(k)?'100% unlocked · '+Math.round(share(k)*100)+'% known':'Locked until 60% of the previous group is answered right 3 times in a row'}</span>${isOp(k)?'':'<button data-a="unl" data-v="'+k+'">Unlock anyway</button>'}</div><div class="grid">${ix.map(i=>{const l=LD[i];return`<button class="lc m${S.m[i]}${i===sel?' sel':''}" data-a="pick" data-v="${i}" aria-label="${l.name}"><span class="ch">${g(l)}</span><span class="tr">${l.tr}</span><span class="pips"><i></i><i></i><i></i></span></button>`}).join('')}</div></div>`).join('')}
+  <p class="hint" style="margin-top:1rem">Tap a letter to hear it. The dots show your current streak: 3 right answers in a row masters a letter, and one wrong answer resets it to zero. Mastering 60% of a group unlocks the next one.</p>`;
+}
+function peek(){const l=LD[sel];return`<div class="big">${g(l)}</div><div class="pi"><b>${l.name}</b>, says “${l.snd}”<br><span>${cs(l.ex)}: ${l.en}</span>${trap(l)}</div><div class="pa"><button data-a="pex">Hear word</button><button data-a="pstudy">Study</button></div>`}
+
+/* ── study ── */
+function drawStudy(){
+  const li=ORD[si],l=LD[li];
+  $('#study').innerHTML=`<div class="card sc"><div class="meta">Letter ${si+1} of 33</div>
+  <button class="glyph" data-a="say" aria-label="Hear ${l.name}">${g(l)}</button>
+  <div class="nm">${l.name}</div><div class="meta">sounds like “${l.snd}”</div><div class="meta">handwritten: <span class="cur">${g(l)}</span></div><p class="hook"><b>Memory hook.</b> ${HK[li]}</p>
+  <div class="ex"><button data-a="sex" aria-label="Hear the word">▶</button><b>${cs(l.ex)}</b><span class="meta">${l.en}</span></div>${trap(l)}</div>
+  <div class="row"><button data-a="prev" aria-label="Previous letter" ${si?'':'disabled'}>‹</button><button class="pri" data-a="say">Listen</button><button data-a="next" aria-label="Next letter" ${si<32?'':'disabled'}>›</button></div>
+  <div class="row"><button data-a="again">Still learning</button><button data-a="know">I know it</button></div>
+  <p class="hint" style="text-align:center;margin-top:1rem">Keys: ← → to move, space to listen, K for “I know it”.</p>`;
+}
+
+/* ── quiz ── */
+let Q={cat:'letters',ul:new Set(),len:10,mi:[],rv:null,mode:'sound',n:0,sc:0,lock:false,over:false,cur:null,last:-1,miss:[]};
+let FI=null,FW=null;
+const lose=c=>{Q.miss.push(c.fb);Q.mi.push(c.li!=null?{li:c.li}:{pl:c.pl})};
+const fpick=pool=>{if(FI!=null){const i=FI;FI=null;if(pool.includes(i))return i}return pick(pool)};
+const wp=L=>{if(FW!=null){const w=L.find(x=>x.pl===FW);FW=null;if(w)return w}return wpick(L)};
+function pick(pool){
+  let P=pool.filter(x=>!Q.ul.has(x));if(!P.length){Q.ul.clear();P=pool}pool=P;let i;
+  for(let t=0;t<3;t++){
+    const w=pool.map(x=>4-S.m[x]+(S.d[x]<=today()?3:0));let r=Math.random()*w.reduce((a,b)=>a+b,0);i=pool[0];
+    for(let k=0;k<pool.length;k++){r-=w[k];if(r<=0){i=pool[k];break}}
+    if(i!==Q.last)break;
+  }
+  Q.ul.add(i);return Q.last=i;
+}
+const dis=(pool,i,f)=>{const s=new Set([f(i)]),r=[];for(const j of shuffle(pool.filter(x=>x!==i))){if(!s.has(f(j))){s.add(f(j));r.push(j);if(r.length===3)break}}return r};
+/* Decoys: swap one or two sounds of the right answer for look-alikes (Cyrillic shape read as Latin) or similar sounds. Nonsense words are fine. */
+const CF={a:['o','e'],o:['a','u','e'],e:['i','ye','a'],i:['y','e'],y:['i','u'],u:['y','o'],k:['g'],g:['k','d'],d:['t','b','g'],t:['d','k'],p:['r','b'],r:['p','l'],b:['v','p'],v:['b','w','f'],s:['z','c','sh'],z:['s','zh'],n:['h','m'],m:['n','t'],l:['r','n'],f:['v','p'],h:['n'],kh:['x','k'],ts:['s','ch'],ch:['sh','ts'],sh:['ch','shch','zh'],zh:['sh','z'],shch:['sh','ch'],ya:['yo','ye','a'],yu:['u','ya'],ye:['e','yo'],yo:['o','ye']};
+const decoys=(tr,n=3)=>{
+  const tk=tr.match(/shch|zh|kh|ts|ch|sh|y[aueo]|./g)||[],at=tk.map((t,i)=>CF[t]?i:-1).filter(i=>i>=0),key=nz(tr),seen=new Set([key]),out=[];
+  for(let t=0;t<80&&out.length<n&&at.length;t++){
+    const k=out.length===0||Math.random()<.5||at.length<2?1:2,c=tk.slice();
+    shuffle(at.slice()).slice(0,k).forEach(i=>{const o=CF[c[i]];c[i]=o[Math.random()*o.length|0]});
+    const w=c.join(''),z=nz(w);if(!seen.has(z)){seen.add(z);out.push(w)}
+  }
+  return out};
+function mk(){
+  if(Q.mode==='look'){const cand=lk();if(cand.length){const i=fpick(cand),l=LD[i],set=SETS.find(s=>s.includes(i))||[i],lab=j=>SIGN.includes(j)?LD[j].snd:LD[j].tr,right=lab(i),out=[],add=t=>{if(t&&t!==right&&!out.includes(t))out.push(t)};
+    /* 1) the sound the shape tempts you to say, 2) sounds of the letters it is confused with, 3) any other tempting shape sound, 4) random fill */
+    const tempt=shuffle(LOOK[l.lo].slice());add(tempt[0]);set.filter(j=>j!==i&&UI().includes(j)).forEach(j=>add(lab(j)));tempt.slice(1).forEach(add);shuffle(UI().filter(j=>j!==i)).forEach(j=>add(lab(j)));
+    return{p:()=>`<span class="glyph">${g(l)}</span>`,h:'Look closely: which sound?',li:i,sp:l.name,o:shuffle([right,...out.slice(0,3)]).map(t=>({l:()=>t,ok:t===right})),fb:`${g(l)} says “${l.snd}”${LAT[l.lo]?`. It only looks like Latin “${LAT[l.lo]}”`:''}`}}}
+  if(Q.mode==='ru'){const w=wp(wpool(lvl));Q.buf='';return{ru:1,pl:w.pl,o:[],ans:w.pl,p:()=>`<span class="rw" style="font-size:2.6rem">${w.tr}</span><div class="meta">(${w.en})</div>`,h:'Write it in Russian',fb:`${cs(w.ru)} is “${w.tr}” (${w.en})`,sp:w.pl}}
+  if(Q.mode==='type'){const L=wpool(lvl),w=wp(L);return{typed:1,pl:w.pl,o:[],p:()=>`<span class="rw" style="font-size:${fs(w.ru.length,3.5)}">${cs(w.ru)}</span>`,h:'Type how it sounds in Latin letters',ans:w.tr,fb:`${cs(w.ru)} is “${w.tr}”`,sp:w.pl}}
+  if(Q.mode==='word'||Q.mode==='mean'){const F=Q.mode==='mean'?'en':'tr';
+    const L=wpool(lvl),ix=L.map((_,i)=>i),i=L.indexOf(wp(L)),w=L[i];
+    if(F==='tr'){const ds=decoys(w.tr);for(const j of shuffle(ix.filter(x=>x!==i))){if(ds.length>=3)break;if(!ds.some(x=>nz(x)===nz(L[j].tr))&&nz(L[j].tr)!==nz(w.tr))ds.push(L[j].tr)}
+      return{p:()=>`<span class="rw" style="font-size:${fs(w.ru.length,3.5)}">${cs(w.ru)}</span>`,h:'How is it pronounced?',pl:w.pl,
+        o:shuffle([w.tr,...ds]).map(t=>({l:()=>t,ok:t===w.tr})),fb:`${cs(w.ru)} is read “${w.tr}”`,sp:w.pl}}
+    const d=dis(ix,i,j=>L[j][F]);
+    return{p:()=>`<span class="rw" style="font-size:${fs(w.ru.length,3.5)}">${cs(w.ru)}</span>`,h:F==='en'?'What does it mean?':'How is it pronounced?',pl:w.pl,
+      o:shuffle([i,...d]).map(j=>({l:()=>L[j][F],ok:j===i})),fb:F==='en'?`${cs(w.ru)} (${w.tr}) means ${w.en}`:`${cs(w.ru)} is read “${w.tr}”`,sp:w.pl}
+  }
+  const listen=Q.mode==='listen',pool=UI(),i=fpick(pool),l=LD[i];
+  const f=listen?j=>LD[j].lo:j=>LD[j].tr,d=dis(pool,i,f);
+  if(!listen&&SIGN.includes(i)){const A='Silent: separates a prefix from the vowel after it',B='Silent: softens the consonant before it',right=i===27?A:B,o=[right,i===27?B:A,'Says “y” as in boy','Says “ih”, tongue pulled back'];
+    return{p:()=>`<span class="glyph">${g(l)}</span>`,h:'What does this sign do?',li:i,sp:l.name,o:shuffle(o).map(t=>({l:()=>t,ok:t===right})),fb:`${g(l)} is the ${l.name}. ${right}`}}
+  if(!listen){const alt=shuffle((CF[l.tr]||[]).slice()),rest=shuffle(pool.filter(x=>x!==i).map(x=>LD[x].tr)),ds=[];for(const t of [...alt,...rest]){if(t!==l.tr&&!ds.includes(t))ds.push(t);if(ds.length===3)break}
+    return{p:()=>`<span class="glyph">${g(l)}</span>`,h:'Which sound does it make?',li:i,sp:l.name,o:shuffle([l.tr,...ds]).map(t=>({l:()=>t,ok:t===l.tr})),fb:`${g(l)} says “${l.snd}”`}}
+  return{p:()=>listen?`<button class="glyph play" data-a="replay" aria-label="Play the sound again">▶</button>`:`<span class="glyph">${g(l)}</span>`,
+    h:listen?'Which letter did you hear?':'Which sound does it make?',li:i,au:listen?l.name:null,sp:listen?null:l.name,
+    o:shuffle([i,...d]).map(j=>({l:listen?()=>g(LD[j]):()=>LD[j].tr,ok:j===i})),
+    fb:listen?`That was ${g(l)}, “${l.snd}”`:`${g(l)} says “${l.snd}”`};
+}
+const qhead=()=>chips(CAT,'cat',Q.cat)+chips(Q.cat==='letters'?LM:WM,'md',Q.mode)+(Q.mode==='look'&&!lk().length?'<p class="hint" style="margin:-.4rem 0 .8rem">Unlock the false-friends group for look-alike drills. Practising sounds for now.</p>':'')+(Q.cat!=='letters'?chips(LV,'lv',lvl)+fbNote():'');
+function newRound(){Q.ul=new Set();Q.len=10;Q.rv=null;Q.n=0;Q.sc=0;Q.over=false;Q.miss=[];Q.mi=[];Q.used=new Set();nextQ()}
+function fixRound(){const r=shuffle(Q.mi.slice());if(!r.length)return newRound();Q.ul=new Set();Q.rv=r;Q.len=r.length;Q.n=0;Q.sc=0;Q.over=false;Q.miss=[];Q.mi=[];Q.used=new Set();nextQ()}
+function nextQ(){
+  Q.lock=false;
+  if(Q.n>=Q.len){
+    Q.over=true;Q.cur=null;
+    $('#quiz').innerHTML=qhead()+`<div class="card sum"><div class="big">${Q.sc}<small>/${Q.len}</small></div><p style="margin-top:.5rem">${Q.sc/Q.len>=.9?'Excellent.':Q.sc/Q.len>=.7?'Nice work.':'Keep going. Repetition is how this sticks.'}</p></div>${Q.miss.length?`<ul class="miss"><b>${Q.rv?'Still missed':'Review these'}</b>${Q.miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}<div class="row">${Q.mi.length?`<button class="pri" data-a="qfix">Practice mistakes (${Q.mi.length})</button>`:''}<button${Q.mi.length?'':' class="pri"'} data-a="qagain">Play again</button></div>${Q.mi.length?'<p class="hint" style="text-align:center;margin-top:.8rem">Keys: Enter to practice mistakes, Space for a new round.</p>':''}`;
+    return;
+  }
+  const it=Q.rv&&Q.rv[Q.n];FI=it&&it.li!=null?it.li:null;FW=it&&it.pl!=null?it.pl:null;
+  Q.cur=mk();FI=FW=null;const c=Q.cur;
+  $('#quiz').innerHTML=qhead()+`<div class="meta">Question ${Q.n+1} of ${Q.len}</div><div class="bar"><i style="width:${Q.n*100/Q.len}%"></i></div>
+  <div class="card qp"><div class="pv">${c.p()}</div><div class="hint">${c.h}</div></div>
+  ${c.ru?'<div class="ti" id="ri" aria-live="polite">&nbsp;</div><div class="kb">'+kb()+'</div><div class="row"><button class="pri" data-a="rchk">Check</button></div>':''}${c.typed?'<input class="ti" id="ti" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Your answer"><div class="row"><button class="pri" data-a="chk">Check</button></div>':''}<div class="opts${Q.mode==='listen'?' g':''}">${c.o.map((o,k)=>`<button class="opt" data-a="opt" data-v="${k}">${o.l()}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+  if(c.au)say(c.au,1);if(c.typed)$('#ti').focus();
+}
+function rec(ok){
+  S.a++;if(ok)S.c++;{const k=new Date().toLocaleDateString('en-CA');S.log[k]=(S.log[k]||0)+1;if(S.log[k]===S.goal)toast('Daily goal reached. Nice work.')}
+  const t=new Date().toLocaleDateString('en-CA');
+  if(S.day!==t){S.days=S.day===new Date(Date.now()-864e5).toLocaleDateString('en-CA')?S.days+1:1;S.day=t}
+}
+
+/* ── actions ── */
+const draw={alphabet:drawAlpha,study:drawStudy,quiz:newRound};
+function go(id){
+  cur=id;
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===id));
+  draw[id]();scrollTo(0,0);
+}
+const acts={
+  tab:v=>{if(v==='study')si=nextIdx();go(v)},cont(){si=nextIdx();go('study')},hide(){S.seen=1;save();drawAlpha()},
+  case(){up=!up;$('#case').textContent=up?'Аа':'аА';
+    if(cur==='quiz'){if(Q.cur){$('.pv').innerHTML=Q.cur.p();document.querySelectorAll('.opt').forEach((b,j)=>b.textContent=Q.cur.o[j].l())}}else draw[cur]()},
+  
+  pick(v){sel=+v;say(LD[sel].name);drawAlpha()},
+  pex(){say(LD[sel].ex)},
+  pstudy(){si=Math.max(0,ORD.indexOf(sel));go('study')},
+  unl(v){S.un.push(+v);save();drawAlpha()},
+  say(){say(LD[ORD[si]].name)},
+  sex(){say(LD[ORD[si]].ex)},
+  prev(){if(si>0){si--;drawStudy()}},
+  next(){if(si<32){si++;drawStudy()}},
+  know(){const i=ORD[si];S.m[i]=Math.max(S.m[i],1);S.d[i]=today();bump();if(si<32)si++;drawStudy()},
+  again(){const i=ORD[si];S.m[i]=0;S.d[i]=today();bump();if(si<32)si++;drawStudy()},
+  cat(v){Q.cat=v;Q.mode=v==='letters'?(Q.lm||'sound'):(Q.wm||'word');newRound()},
+  md(v){Q.mode=v;if(Q.cat==='letters')Q.lm=v;else Q.wm=v;newRound()},
+  lv(v){lvl=v;newRound()},
+  
+  opt(k){
+    const c=Q.cur;if(!c||Q.lock||!c.o[k])return;
+    Q.lock=true;Q.n++;const ok=c.o[k].ok;rec(ok);if(ok)Q.sc++;
+    if(c.li!=null){const i=c.li,was=GR.filter((_,k)=>isOp(k)).length;S.m[i]=ok?Math.min(3,S.m[i]+1):0;S.d[i]=today()+(ok?[0,1,3,7][S.m[i]]:0);if(GR.filter((_,k)=>isOp(k)).length>was)setTimeout(()=>toast('New group unlocked. Find it in the Alphabet tab.'),600)}if(!ok)lose(c);if(c.pl)wsrs(c.pl,ok);
+    save();
+    document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(c.o[j].ok)b.classList.add('good');else if(j===k)b.classList.add('bad')});
+    $('.bar i').style.width=Q.n*100/Q.len+'%';
+    $('.fb').innerHTML=`<p class="${ok?'g':'b'}">${ok?'Correct. ':'Not quite. '}${c.fb}</p><button class="pri" data-a="qnext">${Q.n>=Q.len?'See results':'Next question'}</button>`;
+    if(c.sp)say(c.sp,1);
+  },
+  qnext:nextQ,qagain:newRound,qfix:fixRound,
+  goal(){S.goal=S.goal===10?20:S.goal===20?40:10;save();drawAlpha()},
+  rev(){const dw=Object.values(S.wd).filter(w=>w.d<=today()).length,dl=UI().filter(i=>S.m[i]>0&&S.d[i]<=today()).length;Q.cat=dw&&dw>=dl?'words':'letters';Q.mode=dw&&dw>=dl?'word':'sound';go('quiz')},
+  key(v){if(!Q.cur||!Q.cur.ru||Q.lock)return;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();Q.buf=v==='⌫'?Q.buf.slice(0,-1):Q.buf+v;$('#ri').textContent=cs(Q.buf)||'\u00a0'},
+  rchk(){const c=Q.cur;if(!c||!c.ru||Q.lock)return;const ok=ye(Q.buf)===ye(c.ans);Q.lock=true;Q.n++;rec(ok);wsrs(c.pl,ok);if(ok)Q.sc++;else lose(c);save();$('.bar i').style.width=Q.n*100/Q.len+'%';
+    $('.fb').innerHTML=`<p class="${ok?'g':'b'}">${ok?'Correct. ':'Not quite. '}${c.fb}</p><button class="pri" data-a="qnext">${Q.n>=Q.len?'See results':'Next question'}</button>`;say(c.sp,1)},
+  snd(){S.snd=S.snd?0:1;save();sndUI()},
+  chk(){const c=Q.cur;if(!c||Q.lock)return;const ok=nz($('#ti').value)===nz(c.ans);Q.lock=true;Q.n++;rec(ok);if(ok)Q.sc++;else lose(c);wsrs(c.pl,ok);save();$('#ti').disabled=true;$('.bar i').style.width=Q.n*100/Q.len+'%';
+    $('.fb').innerHTML=`<p class="${ok?'g':'b'}">${ok?'Correct. ':'Not quite. '}${c.fb}</p><button class="pri" data-a="qnext">${Q.n>=Q.len?'See results':'Next question'}</button>`;say(c.sp,1)},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&acts[b.dataset.a])acts[b.dataset.a](b.dataset.v)});
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key,onBtn=!!e.target.closest('button');
+  if(e.target.tagName==='INPUT'){if(k==='Enter'){e.preventDefault();Q.lock?nextQ():acts.chk()}return}
+  if((k===' '||k==='Enter')&&onBtn)return;
+  if(cur==='study'){
+    if(k==='ArrowLeft')acts.prev();else if(k==='ArrowRight')acts.next();
+    else if(k===' '){e.preventDefault();acts.say()}else if(k==='k'||k==='K')acts.know();
+  }else if(cur==='quiz'){
+    if(Q.cur&&Q.cur.ru){if(k==='Enter'){e.preventDefault();Q.lock?nextQ():acts.rchk()}else if(k==='Backspace')acts.key('⌫');else if(/^[а-яёА-ЯЁ ]$/.test(k)){e.preventDefault();acts.key(k.toLowerCase())}}
+    else if(/^[1-4]$/.test(k))acts.opt(+k-1);
+    else if(k==='Enter'||k===' '){e.preventDefault();if(Q.over)(k==='Enter'&&Q.mi.length?fixRound:newRound)();else if(Q.lock)nextQ()}
+  }
+});
+
+
+{const t=today();S.m=S.m.map((m,i)=>{if(m>0&&S.d[i]&&t-S.d[i]>14){S.d[i]=t;return m-1}return m});Object.values(S.wd).forEach(w=>{if(w.m>0&&t-w.d>14){w.m--;w.d=t}});save()}
+sndUI();go('alphabet');
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
